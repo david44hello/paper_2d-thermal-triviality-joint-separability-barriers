@@ -1,0 +1,1219 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs}, pdfauthor={Dave Goel}}
+\setlength{\emergencystretch}{2em}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\newcommand{\Sep}{\mathrm{SEP}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\opnorm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\trnorm}[1]{\left\lVert #1 \right\rVert_{1}}
+\newcommand{\hsnorm}[1]{\left\lVert #1 \right\rVert_{2}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newtheorem*{thmBone}{Theorem B1}
+\newtheorem*{thmBtwo}{Theorem B2}
+\newtheorem*{thmD}{Theorem D}
+
+\title[Joint separability and barriers for 2D thermal triviality]{Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 81P40, 81P45, 82B20}
+\keywords{thermal triviality, Gibbs states, separability, entanglement, relative entropy, positive partial transpose}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hastings proved that every two-dimensional finite-range commuting quantum spin Hamiltonian has a thermally trivial Gibbs state at every nonzero temperature and raised the open question of what happens for arbitrary noncommuting two-dimensional Hamiltonians. A companion paper reduces this question to a local corner input, for instance the inequality $d_{\rho_D}((Q_X + Q_Y)/2) \le \poly(g + \log H_{\mathrm{side}}) e^{-cg}$ for the pre-weighting separable distance of pairs of transfer weights. Here we prove exponential joint multi-test separability $d_\rho(Q) \le C e^{-cg}$ for every finite-range Hamiltonian at every $T > 0$, in any fixed dimension, for regions at mutual distance $g \ge C \log n$ (or in the two-dimensional corner geometry), and for arbitrarily long line weights, noncommuting product pairs, and continuous mixtures of commuting relative logarithms, the last two within explicit canonical coefficient budgets (Theorem~D), via sequential reference-copy Gaussian measurements and soft assignment. These structured families do not yet include all weights produced by the reduction. We then derive a dimension-free relative-entropy variational reduction of the remaining corner test and present a ten-item catalogue of structural barriers---centered on an explicit family of full-rank PPT states that pass every positive product test up to an exponentially small error, with one common separable comparison, while failing a two-term sum---showing that no black-box deduction from single-test separability can close the corner input, and isolating a microscopic Gibbs input that would suffice to close it.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 08:00 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25371892}{doi:10.5281/zenodo.25371892} (latest version at \href{https://doi.org/10.5281/zenodo.25371891}{doi:10.5281/zenodo.25371891}); GitHub (tag v1): \url{https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers}}
+\setcounter{footnote}{1}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section*{Introduction}
+
+This paper continues~\cite{GoI} and keeps its numbering: it consists of Sections~8--9 and Appendix~B, and a reference such as~\cite[Section~3]{GoI} is to the corresponding place in that paper. Notation, definitions and the widening corner geometry are those of~\cite[Section~2]{GoI}. The second paper of the series,~\cite{GoII} (Sections~5--6 and Appendix~C), proves thermal triviality for weak perturbations of commuting spin Hamiltonians and of quadratic fermion Hamiltonians.
+
+A central question in quantum many-body physics is whether intrinsic topological order can survive at nonzero temperature in two spatial dimensions. In~\cite{Hastings2011}, Hastings formulated a circuit-based definition of thermal triviality---a Gibbs state $\rho_\beta = e^{-\beta H}/Z$ is $(\ell,\eps)$-trivial if it is $\eps$-close in trace norm to a classical mixture of states prepared from product states by local quantum circuits of interaction range at most $\ell$---and proved that every two-dimensional finite-range \emph{commuting} spin Hamiltonian is $(\polylog(n/\eps),\eps)$-trivial at every $T = \beta^{-1} > 0$, while also giving a conditional argument that the four-dimensional toric code remains nontrivial below a critical temperature, based on the expected existence of suitably localized logical operators. Hastings explicitly raised the question of what happens for arbitrary noncommuting two-dimensional Hamiltonians~\cite{Hastings2011}, and this question has remained open for over a decade, even as recent breakthroughs established all-temperature global Markov properties~\cite{Kim2026,NishikawaKuwahara2026}, all-temperature one-dimensional rapid mixing~\cite{LKim2026,RouzeStilckFranca2026}, high-temperature unentangledness and uniform Markovianity~\cite{BakshiLiuMoitraTang2024,KimYangLee2026}, and perturbative mixing around uniform strong-spatial-mixing or quadratic fermionic references~\cite{RouzeStilckFranca2026,TongZhan2025,SmidMBB2025NatComm,SmidMBB2025Rapid,BakshiMoitraTan2026}.
+
+Throughout the paper, $\beta > 0$ is fixed and absorbed into $H$ whenever convenient; \emph{finite-range} means uniformly bounded interaction range and uniformly bounded interaction strength on a finite lattice of bounded local dimension $d$; and $(\polylog,\eps)$-triviality refers to Hastings's Definition~3 in its unbounded classical-Hamiltonian (incoherent-sum) form~\cite{Hastings2011} (detailed in \cite[Section~2]{GoI}).
+
+We do \emph{not} resolve Hastings's question in full generality. The global two-dimensional reduction theorem~\cite[Theorem~1.1]{GoI} reduces $(\polylog(n/\eps),\eps)$-triviality of a two-dimensional Gibbs state at fixed $\beta > 0$ to a corner input on tile rectangles. In its relaxed form~\cite[Theorem~1.1(b)]{GoI} this input is the shielded joint pre-weighting inequality
+\[
+  d_{\rho_D}\!\left(\frac{Q_X + Q_Y}{2}\right) \le \poly(g + \log H_{\mathrm{side}})\, e^{-c g}
+\]
+of~\cite[(1.1)]{GoI}, for pairs consisting of a normalized shielded input transfer weight $Q_X$ and a normalized unshielded penalty transfer weight $Q_Y$. This paper proves inequalities of this type for structured weight families, valid for every finite-range Hamiltonian at every $T > 0$, and shows what stands in the way of the general case.
+
+\begin{thmD}[Exponential Joint Multi-Test Separability on Arbitrarily Long Lines; \Cref{sec:joint-tests}]
+Let $H$ be any dimensionless finite-range bounded-strength Hamiltonian (with fixed $\beta > 0$ absorbed into $H$) in any fixed dimension $D$, $\rho = e^{-H}/Z$, and let $U_1,\dots,U_p$ ($p$ fixed) be disjoint regions containing contacts $K_i \subseteq U_i$, either lying inside the $1/3$-ratio widening cells $V_i(1/3)$ of the 2D corner geometry (with contact separation $\ge g$ and $\log H_{\mathrm{side}} = O(g)$) or at pairwise separation $\dist(U_i, U_j) \ge g$ in ordinary geometry ($\log n \le c_* g$ for a sufficiently small fixed $c_* > 0$). Let $A = \sum_i A_i$ be a bounded finite-range Hermitian sum supported on boundedly many lines inside $K_i$ (arbitrarily many terms), expanded in the orthonormal basis of distinct non-identity tensor strings with canonical norms $v = \sum_j a_j^2$ and $u = \sum_j \abs{a_j}$. Assume each component weight $Q_a$ is normalized so that $\Tr(\rho_K Q_a) = 1$. Then $d_\rho(Q) \le C e^{-cg}$ holds for:
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+  \item $Q = (\Id + e^{\sum_i A_i})/2$, with no bound on $v$ or line length;
+  \item $Q = F^\dagger \bigl((\Id + e^A)/2\bigr) F$, where $F$ is an invertible product of boundedly many line evolutions on $K_i$ with canonical squared norm $w$, whenever $\min(u, \sqrt{vw}) \le C_0(v + g)$ (no commutation between $F$ and $A$ required);
+  \item $Q = F^\dagger \bigl[\int e^{A(\theta)}\,\dd\pi(\theta)\bigr] F$ for any probability measure $\pi$ on a bounded set in $\R^k$ ($k$ fixed), where $A(\theta) = b(\theta)\Id + \sum_{r=1}^k \theta_r A_r$ with parameter-dependent normalization scalar $b(\theta)$ fixing $\Tr(\rho_0 e^{A(\theta)}) = 1$ for the normalized state $\rho_0 = F\rho F^\dagger / \Tr(F\rho F^\dagger)$ (shifting $b(\theta)$ accordingly if unnormalized), all $A_{ir}$ commute on each arm, and $v_r \le C_0 g$ and $\min(u_r, \sqrt{v_r w}) \le C_0 g$.
+\end{enumerate}
+\end{thmD}
+
+\noindent\textbf{Why Theorem~D is nontrivial and what remains open.}
+Our black-box barrier (\Cref{sec:barriers}, Barrier~B6; proved in \Cref{app:details}) constructs a family of full-rank PPT states on $O(m)$ qubits for which \emph{every} positive product test passes to accuracy $e^{-m/2}/(1 - e^{-m/2})$ with one common separable comparison, yet $d_\rho((Q_0+Q_1)/2) \ge 1/2000$ for bounded on-site diagonal product tilts $Q_0, Q_1$. Thus no black-box deduction from \cite[Theorem~1.2]{GoI} can yield Theorem~D; our proof exploits genuine microscopic Gibbs structure via an anti-Hermitian thermal mirror compensator $\erf(\sigma\ad_H)A$, a decay-free variance floor $(\log Z)''(t) \ge c_0 v$, sequential reference-copy Gaussian measurements, and soft assignment. Nevertheless, the actual engine transfer weights $\widetilde{Q}_X = \Tr_B[(Y_X \otimes \Id)F_0^\dagger F_0]$ (normalized as $Q_X = \widetilde{Q}_X/\Tr(\rho\widetilde{Q}_X)$ in \cite[Section~3]{GoI}) are generally joint across arms and outside the commuting fixed-dimensional regime of \textup{(D3)}; closing~\cite[(1.1)]{GoI} for all engine weights remains open.
+
+\Cref{sec:barriers} develops a \emph{dimension-free variational reduction and ten-item catalogue of structural barriers} showing precisely which proof strategies fail, why black-box deductions from single-test separability cannot close the remaining corner input, and what microscopic Gibbs input remains open.
+
+\paragraph{Organization of the paper.}
+\Cref{sec:joint-tests} proves Theorem~D. \Cref{sec:barriers} develops the dimension-free variational reduction and the ten-item barrier catalogue (including the full-rank PPT counterexample), and \Cref{app:details} proves the full-rank PPT hidden-coherence counterexample.
+
+
+\setcounter{section}{7}
+
+\section{Joint Tests Generated by Local Line Fields}\label{sec:joint-tests}
+
+We now give a class of joint weights for which the comparison in
+\cite[(3.2)]{GoI} is exponentially accurate. The same separable
+operator must work before the aggregate weight is applied. It is
+essential here to read an observable of the reference copy. Averaging
+these readings leaves the physical state intact, including coherences
+across thresholds used to select the comparison.
+
+\subsection{Hypotheses and Coefficient Conventions}
+
+Use $p$ fixed disjoint regions $U_i$ containing $K_i$. Work in the
+planar widening geometry with $U_i$ inside the $1/3$ cells and
+$\log(2H_{\rm side})=O(g)$, or in ordinary geometry in fixed
+dimension with mutual separation $g$ and $\log n\le c_*g$ for
+sufficiently small $c_*>0$. Take $g\ge1$ and sufficiently large
+for the indicated buffers. For bounded positive $g$ the estimate
+follows by increasing $C$ since $d_\rho(Q)\le1$ for normalized $Q$.
+All fields below act within $K_i$,
+with bounded range and strength and centers satisfying
+\cite[Lemma~3.2]{GoI}. A fixed number of such families is allowed.
+
+At each site fix a Hermitian orthonormal basis for normalized trace
+starting with identity. Expand each field in distinct tensor strings,
+combining repeated strings. For $A=\sum_i A_i$ Hermitian write
+$A=a_0 I+\sum_j a_j P_j$ with all $P_j$ nonidentity strings and
+\[
+ v=\sum_j a_j^2,\qquad u=\sum_j |a_j|.
+\]
+Choose a support site as each center. Their multiplicity remains
+bounded by the local range and dimension. The scalar does not enter
+$u,v$. Allow an invertible product $F$ over the arms given, up to
+a scalar, by a fixed number of factors $e^{B_r}$ with local line
+generators of the same type, possibly non-Hermitian. Let $w$ be the
+sum over the generators of the squared moduli of their nonscalar
+coefficients. Normalize $\rho_0=F\rho F^\dagger$ to trace one by
+absorbing a scalar in $F$ and adjusting scalar parts of the fields.
+
+\begin{theorem}[D]\label{thm:D}
+Under these hypotheses $d_\rho(Q)\le C e^{-cg}$ for the following
+weights. Each component $Q_a$ is normalized by $\Tr\rho Q_a=1$.
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item $Q=(I+e^A)/2$, with no bound on $v$ or the length of the lines.
+\item $Q=F^\dagger (I+e^A)F/2$, provided
+$\min(u,\sqrt{vw})\le C_0(v+g)$. Commutation of $F$ and $A$ is not required.
+\item $Q=F^\dagger[\int e^{A(\theta)}\dd\pi(\theta)]F$, where $\pi$
+is any probability measure on a bounded set in $\R^k$, $k$ fixed,
+and $A(\theta)=b(\theta)I+\sum_r\theta_r A_r$ with
+$\Tr\rho_0 e^{A(\theta)}=1$. The $A_r=\sum_i A_{ir}$ commute on
+each arm, with $v_r\le C_0g$ and
+$\min(u_r,\sqrt{v_r w})\le C_0g$ for all $r$.
+\end{enumerate}
+The constants can depend on $C_0$, the fixed numbers of generators
+and arms and the parameter bound. They are independent of the number
+of mixture components.
+\end{theorem}
+
+In particular (D2) includes two products of arbitrary bounded
+single-site positive definite fields with bounded single-site
+condition numbers on $O(g)$ sites supported on boundedly many permitted lines
+(obeying the level-count assumption of \cite[Lemma~3.2]{GoI}). Take $F$ to be the positive
+root of the first product, and take the logarithm of the second
+after inverse congruence. The latter is a sum of single-site logarithms
+up to scalar shifts. The assumptions here do not encompass the
+general joint inputs of \cite[Theorem~3.1]{GoI}.
+
+For a scalar $A$ the normalization in (D1) or (D2) gives $e^A=I$,
+so the assertion is the product-filter estimate of \cite[Theorem~4.1]{GoI}.
+In (D3) any scalar generator can be absorbed into $b(\theta)$.
+An individual scalar arm contribution is copied to its reference
+without error. We use the convention
+$\ket{Z}=\sum_{ij} Z_{ij}\ket i\otimes\ket j$ in a fixed product basis.
+Hence $(U\otimes V)\ket{Z}=\ket{UZV^T}$, with transposition
+reversing the order of the reference factors.
+
+\subsection{A Common Reference Estimate}
+
+For (D2) put
+\[
+ Z(t)=\Tr\rho_0 e^{tA},\qquad J_t=e^{tA/2}F,\qquad
+ \Omega=\sqrt\rho,\qquad \Psi_t=J_t\Omega/\sqrt{Z(t)},\qquad
+ \gamma_t=\Psi_t\Psi_t^\dagger .
+\]
+We have $Z(0)=Z(1)=1$. For a positive $Q'$ with $Q=F^\dagger Q'F$
+the polar decomposition of $\sqrt{Q'}F$ gives
+$d_\rho(Q)=d_{\rho_0}(Q')$, since local invertible congruences map
+the separable cone onto itself. We retain the original local
+Hamiltonian in $\Omega$ throughout the argument.
+
+We detail a uniform estimate used below. Say that a centered summand
+at $z_j$ has weight $b_j$ if its shell norms at radius $r$ are bounded
+by $C_\lambda b_j e^{-\lambda r}$ for every fixed $\lambda>0$.
+Conjugation by finitely many of the line evolutions preserves the
+bounds by \cite[Lemma~3.2]{GoI}. For two such sums of weights
+$b_j,c_k$ the norm of their commutator, also after those conjugations,
+is bounded by
+\begin{equation}\label{eq:D-comm}
+ C\sum_{j,k} b_j c_k e^{-\lambda\dist(z_j,z_k)}
+       \le C'\norm b_2\norm c_2
+\end{equation}
+at any fixed rate. Indeed intersecting shells have radius sum at
+least their center distance and union inside twice that radius sum.
+Reserve additional exponential decay to pay for the conjugation,
+then use bounded row and column sums of the distance kernel.
+For centered inputs with these shell bounds, Gaussian smearing
+$G_\sigma$ as in \cite[Proposition~7.4]{GoI} differs from identity by
+weight $O(\sigma)$ times the initial weight for $0<\sigma\le1$.
+Conjugation of the smeared input by $e^H$ costs a factor depending
+on $\sigma$ using the contour shift by $i$. Both estimates apply
+shell by shell since the polynomial support factors of the initial
+commutator and real-time bound are summable at higher rates.
+
+\begin{lemma}\label{lem:D-moment}
+For $A_*=A$ or any one $A_i$ there is a Hermitian $D_*$ independent
+of $0\le t\le1$ such that for $|s|\le1$ real,
+\begin{equation}\label{eq:D-moment}
+ \hsnorm{e^{s A_*}\Psi_t e^{-sD_*}}
+ \le \exp\{C\sigma[v+\min(u,\sqrt{vw})]|s|+C_\sigma v s^2\}.
+\end{equation}
+The first constant is independent of $0<\sigma\le1$. For an individual
+arm we may restrict $D_*$ to its enlarged region at an additional
+$e^{-g}|s|$ in the exponent.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ G=F^{-1} A_* F,\quad L=\erf(\sigma\ad_H)G,\quad
+ B=\Omega^{-1}(G-L)\Omega,\qquad D_*=\Herm(B).
+\]
+Scalars in $A_*$ are copied unchanged into $D_*$. The identity
+\[
+ \erf(\sigma\nu)=\frac2\pi\int_0^\infty
+         e^{-u^2/(4\sigma^2)}\frac{\sin(u\nu)}u\dd u
+\]
+gives shell weights $C\sigma |a_j|$ for $L$. The difference of
+real-time evolutions at $u$ and $-u$ supplies a factor $u$ by
+integration of the local commutator. For $B$ the multiplier is
+$e^{\nu/2}\erfc(\sigma\nu)$. Write
+\[
+ \erfc(\sigma\nu)=\frac{2\sigma}{\sqrt\pi}
+               \int_{-\infty}^0 e^{-\sigma^2(\nu-q)^2}\dd q.
+\]
+Completing the square after multiplication by $e^{\nu/2}$ leaves
+shifted frequency Gaussians with integrable coefficients
+$C_\sigma e^{q/2}$. Thus the absolute real-time kernel is at most
+$C_\sigma e^{-u^2/(4\sigma^2)}$. Both $B,D_*$ have shell weights
+$C_\sigma |a_j|$.
+
+Factor exactly
+\[
+ e^{sA_*}\Psi_t e^{-sD_*}
+  =[e^{sA_*}J_t e^{-s(G-L)}J_t^{-1}]\Psi_t[e^{sB}e^{-sD_*}].
+\]
+By $[A_*,A]=0$, the left logarithmic derivative of the first bracket
+is $e^{sA_*+tA/2}F L F^{-1}e^{-sA_*-tA/2}$.
+Removing the two outer exponentials costs $C\sigma v$ by integrating
+the commutator in \eqref{eq:D-comm}. We claim
+\[
+ \norm{FLF^{-1}-\erf(\sigma\ad_H)A_*}
+       \le C\sigma\min(u,\sqrt{vw}).
+\]
+The first bound sums the individual weights. For the second,
+interpolating each factor of $F$ in the conjugation of $L$ costs
+$C\sigma\sqrt{vw}$ by \eqref{eq:D-comm}. To compare $L$ to the
+second term, telescope the conjugations in $G-A_*$ on the original
+$A_*$. For one factor use
+\[
+ e^{-B_r}A_*e^{B_r}-A_*=
+       \int_0^1 e^{-qB_r}[A_*,B_r]e^{qB_r}\dd q.
+\]
+Each surviving string pair meets and has bounded radius. After
+propagation by the remaining boundedly many evolutions the error
+function integral costs $C\sigma$ times the absolute coefficient
+product. Sum by bounded overlap and Cauchy--Schwarz. The odd real
+multiplier makes $\erf(\sigma\ad_H)A_*$ anti-Hermitian, so this
+controls the Hermitian part of the derivative. For nonunitary $F$,
+$G$ can fail to be Hermitian. We use no symmetry of $L$ in this step.
+
+For the other bracket the right logarithmic derivative is
+$e^{sD_*}(B-D_*)e^{-sD_*}$. It is anti-Hermitian at zero and its
+derivative has norm at most $C_\sigma v$ by \eqref{eq:D-comm}.
+Indeed for each fixed $\sigma$ the Gaussian kernel found above
+gives $D_*$ every exponential interval moment required by
+\cite[Lemma~3.2]{GoI}. The centers still satisfy the level bound,
+and the canonical coefficients are uniformly bounded per center.
+Thus $e^{\pm sD_*}$ falls under that lemma on $|s|\le1$,
+with constants depending on $\sigma$. Even a fixed positive
+subinterval about zero would suffice for the moment arguments.
+Integrating the two Hermitian-part estimates proves the claim.
+For localization truncate the shells of $D_*$ alone to radii a
+small fixed fraction of the distance to the second contact, staying
+within the inner cell, or a small fraction of $g$ in ordinary geometry.
+At zero the Hermitian part now costs at most $e^{-g}$ by summation
+at a sufficiently high fixed rate, using the two-contact count or
+$\log n\le c_*g$. The derivative bound is unchanged since the
+truncated generator has the same shell bounds. This avoids any
+exponential in the line length.
+\end{proof}
+
+\subsection{A Lower Bound on the Variance}
+
+\begin{lemma}\label{lem:D-var}
+Uniformly in $0\le t\le1$,
+$(\log Z)''(t)=\Var_{\gamma_t}(A)\ge c_0v$ for some $c_0>0$.
+\end{lemma}
+\begin{proof}
+The identity follows by differentiation. Write $J=J_t$, $\gamma=\gamma_t$.
+For any fixed-radius unit operator $P$ put
+\begin{align*}
+ E(P)&=J G_\lambda(J^{-1}P J)J^{-1},\\
+ E'(P)&=\gamma^{-1}E(P)\gamma
+     =(J^\dagger)^{-1}e^H G_\lambda(J^{-1}P J)e^{-H}J^\dagger.
+\end{align*}
+By the shell estimates above $E(P)-P$ has weight $O(\lambda)$
+uniformly for $0<\lambda\le1$, and $E'(P)$ has weight $O_\lambda(1)$.
+
+Every marginal on a fixed-radius ball has a uniform positive lower
+eigenvalue. For a rank-one projection $P$ on the ball choose a unitary
+$U$ there with $\Tr\gamma U^\dagger P U\ge1/d_{\rm ball}$ by averaging.
+Fix $\lambda$ small enough that $\Tr E(U)\gamma E(U)^\dagger P
+\ge1/(2d_{\rm ball})$. Since $E(U)\gamma=\gamma E'(U)$,
+Cauchy--Schwarz bounds this by
+$\norm{E'(U)}\norm{E(U)}\sqrt{\Tr\gamma P}$. This proves the
+assertion independently of subsequent choices of $\lambda$.
+
+Take a unitary twirling basis at every site in the union of the
+string supports. Write $i=(x,k)$ for these tests $U_i$, with all
+sums over $k$ averaged at each site. Then
+\[
+ \sum_i\Tr\gamma[A,U_i]^\dagger[A,U_i]\ge c_1v .
+\]
+Each commutator has fixed radius, so we can use a constant times
+normalized trace by the preceding bound. Under that trace the
+twirl gives twice the sum of $a_j^2$ for strings nonidentity at $x$.
+Each string is counted at least once. This estimate persists with
+$c_2>0$ for $E_i=E(U_i)$ at a new sufficiently small fixed $\lambda$.
+Indeed $\sum_i\norm{[A,E_i-U_i]}^2\le C\lambda^2v$ by the
+pairwise kernel of \eqref{eq:D-comm}, and we use the triangle inequality
+in the direct sum of weighted Hilbert--Schmidt spaces.
+
+Set $B_i=[A,E_i]^\dagger$, $E'_i=E'(U_i)$ and
+$T=\sum_i(E'_i B_i-B_i E_i)$. Cyclicity gives for every $X$
+\begin{equation}\label{eq:D-score}
+ \Tr\gamma T X=\sum_i\Tr\gamma B_i[X,E_i].
+\end{equation}
+In particular $\Tr\gamma T=0$ and $\Tr\gamma TA\ge c_2v$.
+For a fixed $b>0$ put $w_x=\sum_j |a_j| e^{-b\dist(x,z_j)}$.
+Both $B_i$ and each corresponding summand of $T$ have shell bounds
+$C_\lambda w_x e^{-br}$ at $x$. Indeed only shells meeting the
+string enter the commutator. Reserve part of their decay for the
+distance to $z_j$, and sum both shell indices in subsequent products.
+Thus $\norm{[T^\dagger,E_i]}\le C_\lambda\sum_y
+ e^{-b'\dist(x,y)}w_y$ for some $b'>0$. Apply \eqref{eq:D-score}
+at $T^\dagger$ and sum the two distance kernels to obtain
+$\Tr\gamma TT^\dagger\le C_\lambda v$. Finally
+\[
+ c_2v\le\abs{\Tr\gamma T(A-\Tr\gamma A)}
+       \le\sqrt{\Tr\gamma TT^\dagger}\sqrt{\Var_\gamma(A)} .
+\]
+This argument uses no decay assumption on thermal correlations.
+\end{proof}
+
+\subsection{Proof for a Pair}
+
+For $a=0,1$ the marginal of $\ket{\Psi_a}$ on the enlarged doubled
+arms is exponentially close to separable, with error
+$\eta=C e^{-c_2 g}$. To check this assertion use $G=J_a$ and its
+positive part $R=(G^\dagger G)^{1/2}$. The polar unitary of $G$
+is product on the arms. The ball estimate for $R$ follows from
+\cite[Lemma~3.2]{GoI} applied to $G$, and by adjoints for the
+inverse sign. The logarithm and reference polar corrections split
+by \cite[Theorem~7.1]{GoI}. Apply the doubled conclusion of \cite[Theorem~4.1]{GoI} to
+the Gibbs state with separate terminal corrections, taking enlarged
+regions containing the \emph{entire} supports of the split polar
+unitaries as well as $U_i$ and the localized reference operators.
+For instance take $1/3$ cells with corrections inside $1/8$ cells.
+The Hilbert--Schmidt error from replacing the corrected Gibbs root
+is exponentially small by the relative entropy estimate and the
+square-root inequality in \cite[Proposition~4.3]{GoI}. The product unitaries
+on the two copies preserve separability. In particular the error
+$\eta$ is in unhalved trace norm on the entire doubled marginal.
+It bounds the sum of trace errors after a local instrument with
+all outcomes retained. In (D3) the fixed number of fields and the
+bounded parameter set give a common upper bound on the strength per
+center and thus a uniform ball exponent. Since \cite[Theorem~4.1]{GoI} allows
+separate terminal terms of arbitrary strength, the same constants
+in $\eta$ work for all $\theta$.
+
+For $v>g$ take $D_*$ in \Cref{lem:D-moment} for the full $A$.
+For $0<s\le1/4$ insert two cancelling reference factors to obtain
+\begin{align*}
+ \trnorm{\rho_0 e^{A/2}}
+ &\le\hsnorm{F\Omega e^{sD_*}}
+       \hsnorm{e^{A/2}F\Omega e^{-sD_*}}\\
+ &\le\sqrt{Z(2s)Z(1-2s)}
+       \exp(C'\sigma v s+C'_\sigma v s^2).
+\end{align*}
+The last step applies \eqref{eq:D-moment} at $-s$ on $\Psi_{2s}$
+and at $s$ on $\Psi_{1-2s}$, using the budget in (D2).
+By \Cref{lem:D-var} and normalization,
+$\log Z(t)\le-c_0vt(1-t)/2$. Choose $\sigma$ and then $s$
+sufficiently small. This gives $e^{-c_3v}$ as an upper bound,
+also after partial trace onto $U$. In the $\rho_0$ frame the tests
+$I,e^A$ are positive products of expectation one, their two tilted
+marginals have separable density comparisons of error $\eta$ by
+tracing the reference, and their overlap is
+$\mu=\trnorm{(\rho_0)_U e^{A/2}}\le e^{-c_3v}$.
+The second assertion of \cite[Lemma~3.18]{GoI} therefore bounds
+$d_{\rho_0}((I+e^A)/2)$ by $C_p\max(\eta,\mu)^{1/(8p)}$, exponentially
+small since $v>g$.
+
+For $v\le g$ use the localized $D_i$ of \Cref{lem:D-moment}.
+Read their transposes on the reference, with outcomes $y_i$. In either
+vector the probability that any physical reading of $A_i$ differs
+from $y_i$ by more than $\alpha g$ is at most
+\[
+ 2p\exp(-2s\alpha g+C\sigma gs+C_\sigma gs^2+2e^{-g}s).
+\]
+For every fixed $\alpha>0$ this is exponentially small by choosing
+$\sigma$ and then $s>0$ small. The physical reading is hypothetical.
+Denote by $\omega_y$ the physical marginal on $U$ after the reference
+reading in $\Psi_0$, including its probability. The corresponding
+operator for $\Psi_1$ is exactly $e^{A/2}\omega_y e^{A/2}$.
+The two doubled comparisons give separable $\sigma_{a,y}$ with
+$\sum_y\trnorm{\sigma_{a,y}-e^{aA/2}\omega_y e^{aA/2}}\le\eta$
+by local measurement and partial trace.
+
+Let $P_y=\bigotimes_i 1_{|A_i-y_i|\le\alpha g}$. Choose $a=0$
+if $\sum y_i\le0$ and $a=1$ otherwise, separately for each record.
+Use the separable comparison
+$\sum_y e^{-aA/2}P_y\sigma_{a,y}P_y e^{-aA/2}$.
+For $Q'=(I+e^A)/2$,
+$\norm{\sqrt{Q'} e^{-aA/2}P_y}^2\le e^{p\alpha g}$.
+After weighting, replacing comparisons by the true conditional
+operators therefore costs at most $2\eta e^{p\alpha g}$. What
+remains is $\sum_y P_y\sqrt{Q'}\omega_y\sqrt{Q'}P_y$.
+The total rejected mass is the mean of the two tail probabilities.
+Gentle projection on the state with record retained bounds the
+trace cost by twice its square root. Choose $\alpha<c_2/(2p)$
+before $\sigma,s$. This proves (D2), including (D1) at $F=I$.
+
+\subsection{Simultaneous Readings and Arbitrary Mixing Laws}
+
+For (D3) we may use a finite mixture by compactifying the parameter
+set, extending the normalizing scalar continuously and applying
+finite-dimensional convex hull reduction. Write the parameters as
+$\theta_a$ with probabilities $\pi_a$, $A(a)=A(\theta_a)$ and
+$Q'=\sum_a\pi_a e^{A(a)}$. For $A_*=A_{ir}$ use the reference
+operators $D_{ir}$ of \Cref{lem:D-moment} constructed with the same
+$F$ for every component. The proof uses $A(a)$ in place of $tA$ in
+the outer conjugation. Since $[A_*,A(a)]=0$ and the squared coefficient
+sum of $A(a)$ is $O(g)$, the linear and quadratic costs are at most
+$C\sigma g|s|$ and $C_\sigma g s^2$ by \eqref{eq:D-comm} and the
+individual budgets, plus localization error.
+
+The $D_{ir}$ on one arm may fail to commute. Measure their transposes
+in a fixed order with Gaussian Kraus density
+\[
+ K_y(D^T)=(2\pi g)^{-1/4}\exp(-(D^T-y)^2/(4g)).
+\]
+The effects integrate to identity. Ignoring a reading averages the
+rotations $e^{itD^T}$ at $t\sim N(0,1/(4g))$, since their common
+spectral multiplier is $e^{-(x-x')^2/(8g)}$. To test one reading
+ignore earlier outputs, writing $W=e^{it_1D_1}\cdots e^{it_jD_j}$
+for the right multiplier in order of the preceding readings on
+this arm. With $\Psi=e^{A(a)/2}F\Omega$,
+\[
+ \hsnorm{e^{s A_*}\Psi W e^{-sD}}
+ \le \hsnorm{e^{s A_*}\Psi e^{-sD}}\,\norm{e^{sD}W e^{-sD}} .
+\]
+For each earlier $D_j$ the Hermitian part of $i e^{sD}D_j e^{-sD}$
+has norm at most $C_\sigma g |s|$ by the integrated commutator
+bound \eqref{eq:D-comm}. Here the localized $D$ retains every
+exponential shell moment of \cite[Lemma~3.2]{GoI}, so the same
+conjugation estimate holds throughout $|s|\le1$. Thus the second factor costs at most
+$\exp(C_\sigma g|s|\sum_j |t_j|)$. Squaring and averaging the
+independent Gaussians adds at most $2^k\exp(C'_\sigma gs^2)$.
+The current reading adds independent Gaussian noise of variance
+$g$ to its spectral outcome, costing $e^{2gs^2}$ at moment $2s$.
+As above, Chernoff at both signs and a union bound over the fixed
+$pk$ readings give exponentially small probability of any mismatch
+above $\alpha g$ in every component. The physical readings commute.
+
+For the whole record $y$ define $\omega_y$ in the $F\Omega$ vector
+and $\sigma_{a,y}$ as before, with sums replaced by integrals.
+Contractivity of the local instruments including their outcome
+registers, applied to the doubled trace comparison, gives
+\[
+ \int_{\R^{pk}}\trnorm{\sigma_{a,y}
+      -e^{A(a)/2}\omega_y e^{A(a)/2}}\,\dd y\le\eta
+ \quad\text{for every }a.
+\]
+Here the true conditional operator follows by commuting the physical
+filter past the reference instrument. Each comparison density is
+separable because the reference instrument factors across the arms.
+Take $P_y$ the product of all physical cutoffs and set
+\[
+ h_a=b(\theta_a)+\sum_{i,r}(\theta_a)_r y_{ir},\quad
+ H_y=\sum_a\pi_a e^{h_a},\qquad p_a(y)=\pi_a e^{h_a}/H_y .
+\]
+On $P_y$ we have $\abs{A(a)-h_a}\le\delta I$ with
+$\delta=C_*\alpha g$ for a fixed parameter bound. Use the integral of
+\[
+ \sum_a p_a(y)e^{-A(a)/2}P_y\sigma_{a,y}P_y e^{-A(a)/2}
+\]
+as the comparison. Since
+$\norm{\sqrt{Q'}e^{-A(a)/2}P_y}^2\le e^{2\delta} H_y e^{-h_a}$,
+the record-dependent probability cancels the ratio. The weighted
+trace error on replacing all comparisons by true conditional
+operators is at most $e^{2\delta}\sum_a\pi_a\eta=e^{2\delta}\eta$.
+This bound and positivity also give integrability in finite volume.
+The resulting integral is that of $P_y\sqrt{Q'}\omega_y\sqrt{Q'}P_y$.
+Its discarded mass is the mixture average of the individual tails.
+Taking $2C_*\alpha<c_2$ and using gentle projection finishes (D3)
+and \Cref{thm:D}.
+
+\section{A Variational Reduction of the Corner Input, and Barriers}
+\label{sec:barriers}
+
+This section has two parts. In \Cref{sec:barriers-witness,sec:barriers-variational,sec:barriers-pairs} we reformulate the remaining corner input~\cite[(3.2)]{GoI} as a comparison of two partition functions. We then reduce that comparison, with no volume factor, to the existence of classical labels with a precise conditional-independence property. This reduction is a \emph{sufficient} criterion. We do not know how to construct labels with the required property in general, and \Cref{sec:barriers-open} states exactly what is missing. In \Cref{sec:barriers-catalogue} we record ten barriers. Each says which natural strategy for~\cite[(3.2)]{GoI} provably fails, or fails within a stated method, and why. \Cref{sec:barriers-D} explains how \Cref{thm:D} avoids them for the weights it covers.
+
+Throughout, $H$ is dimensionless ($\beta$ absorbed), $\rho = e^{-H}/Z(H)$, and $Z(J) := \Tr e^{-J}$. Entropies are in nats, and $h_2(x) := -x\log x - (1-x)\log(1-x)$.
+
+\subsection{From a Witness to a Free-Energy Comparison}
+\label{sec:barriers-witness}
+
+By~\cite[(2.4)]{GoI}, $d_\rho(Q) \le \eps$ holds if and only if $-\Tr(\rho W) \le \eps$ for every block-positive $W$ with $-Q \le W \le Q$.
+
+\begin{lemma}[Witness insertion]
+\label{lem:bar-witness}
+Let $U = \bigcup_iU_i$ be the comparison region of~\cite[(3.2)]{GoI}, and let $Q > 0$ be an operator on $U$ (for example $Q_K\otimes\Id_{U\setminus K}$), with $\Tr(\rho Q) = 1$ and the ball bound~\cite[(2.5)]{GoI} with constant $C$. Let $W$ be an operator on $U$, block-positive across $U_1:\dots:U_p$, with $-Q \le W \le Q$; this is exactly the witness space of~\cite[(2.4)]{GoI}. Put $T_\pm := Q \pm W/2$, $R_\pm := T_\pm^{1/2}$ and $J_\pm := -\log(R_\pm e^{-H}R_\pm) = H + V(H, R_\pm)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $R_\pm$ satisfy the ball bound with constant $C + \tfrac12\log 3$;
+  \item $\log Z(J_+) - \log Z(J_-) = \log\dfrac{1 + x/2}{1 - x/2}$, where $x := \Tr(\rho W) \in [-1,1]$;
+  \item if $\log Z(J_+) - \log Z(J_-) \ge -\eps$ with $\eps \ge 0$, then $-\Tr(\rho W) \le 2\tanh(\eps/2) \le \eps$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $R = Q^{1/2}$, the bound $\opnorm{ROR^{-1}} \le c\opnorm{O}$ is equivalent to the Loewner inequality $O^\dagger QO \le c^2\opnorm{O}^2Q$. The bound for $R^{-1}OR$ follows by applying this to $O^\dagger$. Since $Q/2 \le T_\pm \le 3Q/2$,
+\[
+  O^\dagger T_\pm O \le \tfrac32 O^\dagger QO \le \tfrac32c^2\opnorm{O}^2Q \le 3c^2\opnorm{O}^2T_\pm .
+\]
+(b) $Z(J_\pm) = \Tr(e^{-H}T_\pm) = Z(H)\,(1 \pm x/2)$, and $\abs{x} \le \Tr(\rho Q) = 1$.
+(c) The inequality $(1 + x/2)/(1 - x/2) \ge e^{-\eps}$ is equivalent to $x \ge -2\tanh(\eps/2)$.
+\end{proof}
+
+By (a), \cite[Theorem~7.1]{GoI} applies to both filters $R_\pm$, with the filter support $U$ in place of $K$. The corrections $V(H,R_\pm)$ are therefore localized near $U$, up to $Ce^{-c\,\dist}$. The two Hamiltonians $J_\pm$ differ only by these localized corrections. So~\cite[(3.2)]{GoI} follows from a lower bound $\log Z(J_+) \ge \log Z(J_-) - \eps$ with $\eps \le C(1 + g + \log H_{\mathrm{side}})^k e^{-cg}$, uniformly over admissible witnesses.
+
+\subsection{The Variational Comparison}
+\label{sec:barriers-variational}
+
+\paragraph{Geometry.} We use the widening geometry of \cite[Section~2.4]{GoI}, with a fixed number $p$ of contacts. Consecutive fixed distance-ratio bands split the tile into three parts:
+\begin{itemize}
+  \item the \emph{contact side} $A = \bigsqcup_i A_i$, where $A_i$ is a widening ratio cell around $K_i$, and no interaction joins distinct $A_i$; the comparison region satisfies $U_i \subseteq A_i$, and $A_i$ is a \emph{strictly larger} ratio cell than one containing $U_i$;
+  \item the \emph{exterior} $V$;
+  \item the open \emph{gaps} $X_i$ between $A_i$ and $V$.
+\end{itemize}
+Inside $A_i$ choose a collar $M_i$ adjacent to $X_i$, and inside $V$ a collar $N_i$ adjacent to $X_i$. Put $B_i := M_iN_i$, choose these collars pairwise disjoint, and write $X := \bigcup_iX_i$ and $n$ for the number of sites of the tile.
+
+We consider two Hamiltonians
+\begin{equation}
+\label{eq:bar-Jpm}
+  J_\pm = H_A^\pm + H_V + \sum_i H_i,
+\end{equation}
+where $H_i$ is supported in $X_iB_i$ and consists of bounded finite-range terms. Terms well inside $A$ or $V$ (at distance at least a fixed fraction of the local scale from $X$) may be arbitrary. Let $\gamma := e^{-J_-}/Z(J_-)$, and let $\delta_\star$ be the error of the star (multi-leaf MED) estimate of \cite[Proposition~4.3]{GoI} for $J_+$ in this geometry. By \cite[Corollary~A.14]{GoI}, applied leaf by leaf as in \cite[Proposition~4.3]{GoI}, together with the widening count of \cite[Section~2.4]{GoI}, $\delta_\star \le C(1+g)^qe^{-cg}$, with no dependence on the arbitrary terms.
+
+\begin{assumption}[Separate-field comparison]
+\label{ass:bar-input}
+For all Hermitian $Y_i$ supported on $M_i$,
+\begin{equation}
+\label{eq:bar-input}
+  \log Z\Bigl(H_A^+ + \sum_iY_i\Bigr) \ge \log Z\Bigl(H_A^- + \sum_iY_i\Bigr) - \delta_0 .
+\end{equation}
+\end{assumption}
+
+\begin{remark}[Source of \Cref{ass:bar-input}]
+\label{rem:bar-input}
+As in \cite[Section~4]{GoI}, write $V_i(\lambda) := \{x : d_i(x) \le \lambda\,b_i(x)\}$ for the closed ratio cell around $K_i$, where $d_i$ is the distance to $K_i$ and $b_i$ the distance to the other contacts. One compatible layout is:
+\begin{itemize}
+  \item $U_i = V_i(1/3)$, as in \cite[Section~3]{GoI};
+  \item $L_i = V_i(2/5)$ and $A_i = V_i(1/2)$;
+  \item $M_i = A_i\setminus V_i(9/20)$;
+  \item $X_i$ is the band between ratios $1/2$ and $2/3$, and $N_i$ the band between $2/3$ and $3/4$.
+\end{itemize}
+Put $L := \bigcup_iL_i$ and let $H_L$ be the restriction of $H$ to $L$. For the witness insertion of \Cref{lem:bar-witness} take
+\[
+  H_A^\pm := H_A + V(H_L, R_\pm),
+\]
+where $H_A = \sum_iH_{A_i}$ is the restriction of $H$ to $A$. The correction $V(H_L,R_\pm)$ is supported \emph{exactly} on $L$, well inside $A$, so all the $M_i$ remain ordinary collars for the star estimate. By contrast, $V(H_A,R_\pm)$ would only be quasi-local and could reach all of $A$.
+All terms of $H - H_L$, including the crossing bonds for large $g$, are supported outside the cells $V_i(3/8)$; so are the fields $Y_i$. For $x \in U_i$, the distance to that exterior is at least $(3/8-1/3)\,b_i(x)/(1+3/8) = b_i(x)/33 \ge g/44$. Hence the sites of $U$ within distance $r$ of the omitted part have $b_i \le 33r$, and \cite[Proposition~7.2]{GoI} applies with the covering of \cite[Section~2.4]{GoI}. Disjointness alone would not suffice.
+Two consequences follow, each at cost $Ce^{-cg}$ in operator norm, hence in each $\log Z$:
+\begin{itemize}
+  \item Replacing $V(H,R_\pm)$ by $V(H_L,R_\pm)$ gives the localized Hamiltonians.
+  \item Replacing $V(H_L,R_\pm)$ by $V(H_A + \sum_iY_i, R_\pm)$ gives
+  \[
+    \log Z\Bigl(H_A^\pm + \sum_iY_i\Bigr) = \log\Tr\Bigl(T_\pm e^{-H_A - \sum_iY_i}\Bigr) + O(e^{-cg}).
+  \]
+\end{itemize}
+Now $e^{-H_A - \sum_iY_i}$ is a product over the arms, so its normalized restriction to $U$ (where $W$ acts) is a product state $\sigma^Y$. Block-positivity gives $\Tr(\sigma^Y W) \ge 0$, that is, $\Tr(\sigma^YT_+) \ge \Tr(\sigma^YT_-)$. Hence~\eqref{eq:bar-input} holds with $\delta_0 \le Ce^{-cg}$, uniformly in the fields, and the same order of error holds for the full log partition functions.
+The filter corrections may entangle the arms; only the unfiltered sectors need to be disjoint.
+\end{remark}
+
+\begin{lemma}[Marginal-constrained free entropy]
+\label{lem:bar-constrained}
+For densities $\mu_i$ on $M_i$, let $\mathcal{P}(J\,|\,\mu) := \max\{S(\theta) - \Tr(J\theta) : \theta_{M_i} = \mu_i\ \forall i\}$, where $\theta$ ranges over states on $A$. Then
+\[
+  \mathcal{P}(J\,|\,\mu) = \inf_{Y_i}\Bigl[\log Z\bigl(J + \textstyle\sum_iY_i\bigr) + \sum_i\Tr(Y_i\mu_i)\Bigr].
+\]
+Under \Cref{ass:bar-input}, $\mathcal{P}(H_A^+\,|\,\mu) \ge \mathcal{P}(H_A^-\,|\,\mu) - \delta_0$ for all $\mu$.
+\end{lemma}
+
+\begin{proof}
+The inequality ``$\le$'' is the Gibbs variational principle, $\log Z(J+Y) \ge S(\theta) - \Tr((J+Y)\theta)$ for every state $\theta$.
+Equality holds by closed concave duality. The function $\mu \mapsto \mathcal{P}(J\,|\,\mu)$ is concave and upper semicontinuous on the compact product of marginal state spaces, and its concave conjugate is $Y \mapsto \log Z(J + \sum_iY_i)$. Singular $\mu_i$ are covered by closedness.
+For the last claim: for every $Y$, \eqref{eq:bar-input} gives $\log Z(H_A^+ + Y) + \Tr(Y\mu) \ge \log Z(H_A^- + Y) + \Tr(Y\mu) - \delta_0 \ge \mathcal{P}(H_A^-\,|\,\mu) - \delta_0$. Take the infimum over $Y$.
+\end{proof}
+
+\begin{definition}[Labelled trial states; label costs]
+\label{def:bar-labels}
+A \emph{labelled trial} is a state $\Omega_{LAVX}$ that is classical on $L = (L_1,\dots,L_p)$, with $p_l := \Pr[L = l]$, $\alpha^l := \Omega_{A|l}$ and $\beta^l := \Omega_{V|l}$. Its label costs are
+\begin{equation}
+\label{eq:bar-b}
+  b(\Omega) := \sum_iI(L_i : A\setminus M_i \mid M_iVL_{<i})_\Omega, \qquad
+  b^+(\Omega) := \sum_iI(L_i : AV\setminus B_i \mid B_iL_{<i})_\Omega .
+\end{equation}
+By the chain rule, $b \le b^+$. We say $\Omega$ satisfies the \emph{prefix condition} \textup{(P)} if, for each $i$ and each prefix $u$ of length $i$ with positive probability,
+\begin{equation}
+\label{eq:bar-prefix}
+  \Omega_{B_i\mid L_{\le i} = u} = \sum_{l \text{ extends } u}\Pr[l\mid u]\;\alpha^l_{M_i}\otimes\beta^l_{N_i}.
+\end{equation}
+It satisfies the \emph{strong prefix condition} \textup{(P$'$)} if~\eqref{eq:bar-prefix} holds with $B_i$ replaced by $M_iV$ and $\beta^l_{N_i}$ replaced by $\beta^l$.
+\end{definition}
+
+\begin{theorem}[Variational comparison]
+\label{thm:bar-variational}
+Assume \Cref{ass:bar-input}. Let $\Omega$ be a labelled trial satisfying \textup{(P)}, and put $b_0 := b^+(\Omega)$. If $\Omega$ satisfies \textup{(P$'$)}, one may instead take $b_0 := b(\Omega)$. Then
+\begin{equation}
+\label{eq:bar-variational}
+  \log Z(J_+) - \log Z(J_-) \ge -\delta_0 - \delta_\star - D(\Omega_{AVX}\Vert\gamma) - b_0 + I(A:V\mid L)_\Omega .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (new hub).} For each $l$, let $\theta^l$ attain $\mathcal{P}(H_A^+\,|\,(\alpha^l_{M_i})_i)$. By \Cref{lem:bar-constrained}, since $\alpha^l$ is feasible for the minus problem,
+\begin{equation}
+\label{eq:bar-hub}
+  S(\theta^l) - \Tr(H_A^+\theta^l) \ge S(\alpha^l) - \Tr(H_A^-\alpha^l) - \delta_0 .
+\end{equation}
+Put $\tau_{LAV} := \sum_lp_l\ketbra{l}{l}\otimes\theta^l\otimes\beta^l$. Let $C_i := B_i$ under (P), and $C_i := M_iV$ under (P$'$). Since $\theta^l_{M_i} = \alpha^l_{M_i}$, the prefix condition says exactly that $\tau$ and $\Omega$ have the same marginal on $L_{\le i}C_i$ for every $i$. In particular $\tau_{B_i} = \Omega_{B_i}$. So the trial leaves $\Omega_{X_iB_i}$ are consistent with the hub $\tau_{AV}$.
+
+\emph{Step 2 (hub entropy).} Write $S(Y) = S(Y\mid L) + I(L:Y)$. In $\tau$, $A$ and $V$ are independent given $L$. Hence
+\[
+  S(\tau_{AV}) - S(\Omega_{AV}) = \sum_lp_l\bigl[S(\theta^l) - S(\alpha^l)\bigr] + I(A:V\mid L)_\Omega + I(L:AV)_\tau - I(L:AV)_\Omega .
+\]
+Expand both mutual informations by the chain rule over $L_1,\dots,L_p$. On the $\tau$ side, monotonicity and prefix agreement give
+\[
+  I(L_i:AV\mid L_{<i})_\tau \ge I(L_i:C_i\mid L_{<i})_\tau = I(L_i:C_i\mid L_{<i})_\Omega .
+\]
+On the $\Omega$ side, $I(L_i:AV\mid L_{<i})_\Omega = I(L_i:C_i\mid L_{<i})_\Omega + I(L_i:AV\setminus C_i\mid C_iL_{<i})_\Omega$. Summing over $i$, the mixing difference is at least $-b_0$.
+
+\emph{Step 3 (upper bound).} Apply the star estimate (\cite[Proposition~4.3]{GoI}) to $J_+$, with hub $\tau_{AV}$ and leaves $\Omega_{X_iB_i}$:
+\[
+  S(\tau_{AV}) + \sum_iS(X_i\mid B_i)_\Omega - \sum_lp_l\Tr(H_A^+\theta^l) - \Tr(H_V\Omega) - \sum_i\Tr(H_i\Omega) \le \log Z(J_+) + \delta_\star .
+\]
+Here $\tau_V = \Omega_V$, since the $\beta^l$ are unchanged.
+
+\emph{Step 4 (lower bound).} By the chain rule and strong subadditivity, $S(\Omega_{AVX}) \le S(\Omega_{AV}) + \sum_iS(X_i\mid B_i)_\Omega$. By the Gibbs variational identity,
+\[
+  S(\Omega_{AV}) + \sum_iS(X_i\mid B_i)_\Omega - \Tr(J_-\Omega) \ge S(\Omega_{AVX}) - \Tr(J_-\Omega) = \log Z(J_-) - D(\Omega_{AVX}\Vert\gamma).
+\]
+
+\emph{Step 5.} Insert Step 2 and~\eqref{eq:bar-hub} into Step 3, using $\Tr(H_A^-\Omega) = \sum_lp_l\Tr(H_A^-\alpha^l)$. Then compare with Step 4. The leaf entropies and the $V$ and leaf energies cancel, which gives~\eqref{eq:bar-variational}. No continuity estimate on the whole tile is used, so no volume factor appears.
+\end{proof}
+
+\begin{corollary}[Postselected labels]
+\label{cor:bar-herald}
+Let $\xi_{LAVX}$ be a labelled extension of $\gamma$ (so $\xi_{AVX} = \gamma$) with $b^+(\xi) \le \eps_1$. Let $S \in \{0,1\}$ be a classical flag recorded together with $L$, such that forgetting $S$ returns $\xi$. Let $\Omega := \xi_{\,\cdot\,\mid S=1}$, with $q := \Pr[S=1] > 0$. If $\Omega$ satisfies \textup{(P)}, then
+\[
+  \log Z(J_+) - \log Z(J_-) \ge -\delta_0 - \delta_\star + \log q - \frac{\eps_1 + p\,h_2(q)}{q} .
+\]
+\end{corollary}
+
+\begin{proof}
+First, $q\,\Omega_{AVX} \le \gamma$. Operator monotonicity of the logarithm then gives $D(\Omega_{AVX}\Vert\gamma) \le -\log q$, restricting to supports if necessary.
+Second, for each term of $b^+$, adding $S$ to the conditioning raises the conditional mutual information by at most $H(S) = h_2(q)$. The resulting quantity is an average over $S$ in which the $S=1$ branch has weight $q$. Dropping the nonnegative $S = 0$ branch gives $q\,b^+(\Omega) \le \eps_1 + p\,h_2(q)$. Apply \Cref{thm:bar-variational} and drop $I(A:V\mid L) \ge 0$.
+\end{proof}
+
+\subsection{Only Matching Collar Pairs Need Conditional Independence}
+\label{sec:barriers-pairs}
+
+By \cite[Proposition~7.5]{GoI}, product measurements on the doubled central bands of $\ket{\gamma^s}$ produce labels $L$ whose extension $\xi_{LAV}$ of $\gamma_{AV}$ satisfies
+\[
+  b_*(\xi) := \sum_iI(L_i:AV\setminus B_i\mid B_iL_{<i})_\xi \le C(1+g+\log n)^qe^{-cg} .
+\]
+This holds without a volume factor, for every product (across bridges) measurement on the specified doubled bands. The question is therefore what else the labels must satisfy.
+
+\begin{proposition}[Per-pair criterion]
+\label{prop:bar-pairs}
+Assume \Cref{ass:bar-input}. Let $\xi_{LAV}$ be any classical extension of $\gamma_{AV}$, with conditional marginals $\alpha^l := \xi_{A|l}$ and $\beta^l := \xi_{V|l}$. Let
+\[
+  \omega := \sum_lp_l\ketbra{l}{l}\otimes\alpha^l\otimes\beta^l,
+\]
+and put
+\[
+  d_i := \bigl|I(L_i:B_i\mid L_{<i})_\omega - I(L_i:B_i\mid L_{<i})_\xi\bigr| .
+\]
+Let $\tau$ be obtained from $\omega$ by the replacements $\alpha^l \to \theta^l$ of \Cref{thm:bar-variational}. Then
+\begin{equation}
+\label{eq:bar-pairs-entropy}
+  S(\tau_{AV}) - S(\gamma_{AV}) \ge \sum_lp_l\bigl[S(\theta^l) - S(\alpha^l)\bigr] - b_*(\xi) - \sum_id_i .
+\end{equation}
+If, moreover, $\xi_{M_iN_i\mid l} = \alpha^l_{M_i}\otimes\beta^l_{N_i}$ for every $i$ and $l$, then all $d_i$ vanish, $\tau_{B_i} = \gamma_{B_i}$ exactly, and
+\begin{equation}
+\label{eq:bar-pairs}
+  \log Z(J_+) \ge \log Z(J_-) - \delta_0 - \delta_\star - b_*(\xi) .
+\end{equation}
+Correlations given $L$ between different arms, or between the two sides away from each individual collar pair, are allowed.
+\end{proposition}
+
+\begin{proof}
+The conditional-entropy gain equals $\sum_lp_l[S(\theta^l) - S(\alpha^l)] + I(A:V\mid L)_\xi$, and the last term is nonnegative.
+For the mixing term, argue as in Step~2 of \Cref{thm:bar-variational} with $C_i = B_i$. The labelled $B_i$ marginal of $\tau$ equals that of $\omega$, because each $\theta^l$ preserves every $M_i$ marginal and $V$ is untouched. This produces the error $\sum_id_i$ in place of the prefix condition.
+Under the product hypothesis, $\omega$ and $\xi$ have the same labelled $B_i$ marginals, so $d_i = 0$ and $\tau_{B_i} = \sum_lp_l\xi_{B_i|l} = \gamma_{B_i}$. Use the true leaves $\gamma_{X_iB_i}$, and argue as in Steps~3--5 with $D(\gamma\Vert\gamma) = 0$.
+\end{proof}
+
+The next result replaces the exact product hypothesis by quantitative bounds at two scales. This keeps the exponential accuracy in $g$. The far region still contributes a volume factor, through the term $(1+n)\sqrt z$ below, and the hypothesis $z \le n^{-4}e^{-cg}$ pays for it. The near scale $h^2$ multiplies only $\sqrt x$.
+
+\begin{proposition}[Two-scale criterion]
+\label{prop:bar-twoscale}
+Assume \Cref{ass:bar-input}, and let $\xi_{LAV}$ be a classical extension of $\gamma_{AV}$, as in \Cref{prop:bar-pairs}. Let $h := C_0(g + \log 2n)$. For each $i$ split $M_i = P\sqcup M$, $N_i = Q\sqcup N$ and $X_i = C\sqcup F$ (suppressing $i$), where the near parts satisfy $\abs{P} + \abs{Q} + \abs{C} \le C_1h^2$. Suppose each leaf has a labelled extension on $LB_iX_i$ that agrees with $\xi$ on $LB_i$, and with $\gamma$ on $B_iX_i$ once $L$ is forgotten. (A measurement on the reference copy alone provides this automatically.) Assume, in that extension, with $0 < z \le x \le x_0$,
+\begin{equation}
+\label{eq:bar-twoscale}
+\begin{gathered}
+  I(M:N\mid L) \le z,\qquad I(P:FN\mid ML) \le z,\qquad I(Q:FM\mid NL) \le z,\\
+  I(P:FNQ\mid ML) \le x,\qquad I(Q:FMP\mid NL) \le x .
+\end{gathered}
+\end{equation}
+Write $z_l, x_l$ for the maxima of the corresponding conditional informations in the branch $L = l$; \eqref{eq:bar-twoscale} bounds their averages over $l$ up to fixed factors. Choose $x_0$ so small that every argument of $h_2$ below lies in $[0,\tfrac12]$. Then, with $C'$ depending only on the fixed data and $p$,
+\begin{equation}
+\label{eq:bar-twoscale-cost}
+  \log Z(J_+) \ge \log Z(J_-) - \delta_0 - \delta_\star - b_*(\xi) - C'\Bigl[(1+h^2)\sqrt{x} + (1+n)\sqrt{z} + h_2(C'\sqrt{x})\Bigr].
+\end{equation}
+In particular, if $x \le e^{-cg}$ and $z \le n^{-4}e^{-cg}$, the cost is at most $C'[(1+h^2)e^{-cg/2} + n^{-1}e^{-cg/2} + h_2(C'e^{-cg/2})]$. When $\log n = O(g)$ (as in the widening geometry), $h = O(g)$, and this is exponentially small in $g$.
+\end{proposition}
+
+\begin{proof}
+We write $\mathrm{P}(\cdot,\cdot)$ for the purified distance. We use three standard facts.
+\begin{itemize}
+  \item $\mathrm{P}(\rho_{AB},\rho_A\otimes\rho_B) \le \sqrt{I(A:B)_\rho}$, since $-2\log F \le D$.
+  \item (Universal recovery~\cite{JungeRennerSutterWildeWinter2018}.) For $\rho_{ABE}$ there is a channel $\mathcal{R}_{B\to AB}$, depending only on $\rho_{AB}$, with $\mathcal{R}(\rho_B) = \rho_{AB}$ and $\mathrm{P}(\rho_{ABE},\mathcal{R}(\rho_{BE})) \le \sqrt{I(A:E\mid B)_\rho}$.
+  \item (Continuity~\cite{Winter2016}.) $\abs{S(A|B)_\rho - S(A|B)_\sigma} \le 2\epsilon\log\dim\cH_A + (1+\epsilon)h_2(\epsilon/(1+\epsilon))$ for $\epsilon = \tfrac12\trnorm{\rho - \sigma}$, independently of $B$.
+\end{itemize}
+Bounds conditional on $L = l$ are averaged over $l$ with Jensen's inequality.
+
+\emph{Mixing cost.} By the chain rule and~\eqref{eq:bar-twoscale}, $I(PM:QN\mid L) \le z + 2x$. Pinsker's inequality then bounds the average trace distance between $\xi_{B_i|l}$ and $\alpha^l_{PM}\otimes\beta^l_{QN}$ by $O(\sqrt{x})$, and that between $\xi_{MN|l}$ and $\alpha^l_M\otimes\beta^l_N$ by $O(\sqrt{z})$. Write $I(L_i:B_i\mid L_{<i}) = I(L_i:MN\mid L_{<i}) + I(L_i:PQ\mid MNL_{<i})$. Continuity, with log-dimensions $O(n)$ and $O(h^2)$ respectively, gives $d_i \le C[n\sqrt{z} + h^2\sqrt{x} + h_2(C\sqrt{x})]$. Insert this into~\eqref{eq:bar-pairs-entropy}.
+
+\emph{Consistent leaves.} The hub $\tau$ now has $\tau_{B_i} = \sum_lp_l\alpha^l_{PM}\otimes\beta^l_{QN}$, which in general differs from $\gamma_{B_i}$, so new leaves are needed. Fix $l$.
+\begin{enumerate}[label=(\roman*)]
+  \item By Uhlmann's theorem, there is $\nu_{MNF}$ with $\nu_{MN} = \alpha^l_M\otimes\beta^l_N$ and $\mathrm{P}(\nu,\xi_{MNF|l}) \le \sqrt{I(M:N)_l}$.
+  \item Apply the recoveries $\mathcal{R}^P_{M\to PM}\otimes\mathcal{R}^Q_{N\to QN}$ built from $\alpha^l_{PM}$ and $\beta^l_{QN}$. The output has $PMQN$ marginal exactly $\alpha^l_{PM}\otimes\beta^l_{QN}$.
+  \item Distance on $B_iF$. By data processing, the triangle inequality, and recovering $Q$ (spectators $FM$) and then $P$ (spectators $FNQ$), the output is within $\sqrt{I(M:N)_l} + \sqrt{x_l} + \sqrt{x_l}$ of $\xi_{B_iF|l}$.
+  \item Distance on $MNF$. After discarding $P$ and $Q$, the same argument with the spectator sets $FN$ and $FM$ shows that the $MNF$ marginal is within $\sqrt{I(M:N)_l} + 2\sqrt{z_l}$ of $\xi_{MNF|l}$.
+  \item Extend to $C$ by Uhlmann at the same purified distance from $\xi_{X_iB_i|l}$, and average over $l$.
+\end{enumerate}
+The resulting leaf $\Omega'_{X_iB_i}$ has $B_i$ marginal exactly $\tau_{B_i}$. Its trace distance to $\gamma_{X_iB_i}$ is $O(\sqrt{x})$, and that of its $MNF$ marginal is $O(\sqrt{z})$.
+
+\emph{Leaf costs.} In Steps~3--5 of \Cref{thm:bar-variational}, with trial $\gamma$ on the minus side, the leaves contribute the difference of $S(X_i\mid B_i) - \Tr H_i(\cdot)$ between $\Omega'$ and $\gamma$. Write
+\[
+  S(X_iB_i) = S(MNF) + S(PQC\mid MNF), \qquad S(B_i) = S(MN) + S(PQ\mid MN).
+\]
+The far entropies have log-dimension $O(n)$ and error $O(\sqrt{z})$. The near conditional entropies have log-dimension $O(h^2)$ and error $O(\sqrt{x})$. Terms of $H_i$ that touch $PQC$ have total norm $O(h^2)$; the remaining terms lie in $MNF$ and have total norm $O(n)$. Summing over the $p$ leaves gives~\eqref{eq:bar-twoscale-cost}.
+\end{proof}
+
+\subsection{What the Reduction Leaves Open}
+\label{sec:barriers-open}
+
+Combining \Cref{lem:bar-witness}, \Cref{rem:bar-input} and \Cref{prop:bar-pairs}, the corner input~\cite[(3.2)]{GoI} would follow from one statement:
+\begin{quote}
+\emph{(Steering at the collars.)} There are labels on the doubled central bands of the gaps, whose information cost $b_*$ is controlled by \cite[Proposition~7.5]{GoI}, for which each matched collar pair $M_i : N_i$ is conditionally independent given $L$. Exactness may be replaced by the hypotheses of \Cref{prop:bar-twoscale}: a compatible labelled extension on each leaf $LB_iX_i$ (automatic for reference-only measurements), together with the two-scale bounds~\eqref{eq:bar-twoscale} with $x \le e^{-cg}$ and $z \le n^{-4}e^{-cg}$.
+\end{quote}
+We do not know how to produce such labels. Classically, labelling each bridge by its full configuration achieves exact conditional independence. The quantum analogue would be an approximate Hayden--Jozsa--Petz--Winter decomposition~\cite{HaydenJozsaPetzWinter2004} for each bridge, at entropy accuracy and without a dimension factor. Barrier~B3 shows that a single small conditional mutual information cannot supply it; whether the simultaneous Markov bounds can is open. Barrier~B9 shows that several natural label constructions fail.
+
+\subsection{A Catalogue of Barriers}
+\label{sec:barriers-catalogue}
+
+Some items are theorems about all proofs of a given shape; others are obstructions within a named method. Each item states which kind it is.
+
+\paragraph{B1. Point-contact circularity of cut-based reductions (method-level).}
+In the cut-based decompositions we examined, cutting along a surface that separates the contacts reproduces the same point-contact problem at the cut. These decompositions are Hamiltonian cuts, as in~\cite{NishikawaKuwahara2026}, and decoupled signed sectors (\cite[Proposition~3.19]{GoI}). Converting an additive corner error into a multiplicative (Loewner) one costs, with the estimates available to us, a factor $e^{C\beta J t}$ for a seam of length $t$. This is affordable only when $\beta Jt \lesssim 1$, or when the additive input error beats $e^{C\beta Jt}$. The barrier concerns these reductions, not every conceivable cut.
+
+\paragraph{B2. Corner self-similarity (method-level).}
+Removing a ball of radius $r$ around the gap of a two-contact corner leaves another point-contact pair, at gap of order $r$. Within the scalar hard-core cluster method, a perturbative small parameter confined to a fixed-radius corner ball therefore does not suffice. The multi-scale version needs control of imaginary-time conjugation $e^{sH_{\mathrm{ref}}}Ae^{-sH_{\mathrm{ref}}}$, $\abs{s} \le \beta/2$, at every scale. Such uniform control is available for commuting, quasi-free and one-dimensional references~\cite{Araki1969}, but not for general two-dimensional references. For a reference on a radius-$r$ region, the a priori growth is $e^{C\beta Jr^2}$.
+
+\paragraph{B3. One small conditional mutual information does not give steering (single-split obstruction).}
+Small $I(A:C\mid B)$ gives approximate recovery~\cite{JungeRennerSutterWildeWinter2018}, but in general it does not give dimension-free proximity to an exact quantum Markov chain~\cite{IbinsonLindenWinter2008}. Exact Markov structure across a separating buffer gives the block decomposition of~\cite{HaydenJozsaPetzWinter2004}, hence a separable arm marginal and $d_\rho = 0$; the difficulty lies between ``small'' and ``zero''. A single small conditional mutual information does not even give approximate steering. Let $d$ be even and $k := d/2 + 1$, and let $\omega$ be the normalized projector onto the antisymmetric subspace $\bigwedge^k\C^d$, a state of $k$ particles. Each $j$-particle marginal is the normalized projector onto $\bigwedge^j\C^d$. Designate two particles as $M, N$ and the other $k-2$ as $E$. Then, as in the entropy computation of~\cite{ChristandlSchuchWinter2010},
+\[
+  I(M:N\mid E)_\omega = \log\frac{\binom{d}{k-1}^2}{\binom{d}{k-2}\binom{d}{k}} = \log\frac{k(d-k+2)}{(k-1)(d-k+1)} = 2\log\Bigl(1 + \frac2d\Bigr) \longrightarrow 0 .
+\]
+But $\omega_{MN}$ is supported on the antisymmetric subspace of $\C^d\otimes\C^d$, so its swap expectation is $-1$, while every separable state has nonnegative swap expectation. Hence $\trnorm{\omega_{MN} - \sigma} \ge 1$ for every separable $\sigma$. So no classical extension of $\omega$ makes $M$ and $N$ conditionally product, and no extension does so with average trace error below $1$, whatever the provenance of the labels. This obstruction concerns a single split. Whether the \emph{simultaneous} bounds of \cite[Theorem~A.15]{GoI}, \cite[Theorem~A.13]{GoI} and \cite[Proposition~7.5]{GoI}, which hold for one Gibbs state on all splits at once, imply the input of \Cref{sec:barriers-open} is unresolved: we know no example that satisfies all of them and violates the steering criterion. A Gibbs-specific steering theorem is not excluded. Separately, Litmus Test~L1 (\cite[Table~1]{GoI}) uses Hastings's four-dimensional toric-code argument, which by his own description is not a rigorous proof~\cite{Hastings2011}, as a physical consistency check that exact global Markov structure is not expected to imply triviality; we do not use it as a theorem.
+
+\begin{proposition}[B4: two-sided relative approximation fails]
+\label{prop:bar-B4}
+On two qubits:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Let $0 \le \eta \le 1$, $\epsilon \ge 0$, and $G = (1-\eta)\ketbra{00}{00} + \eta\ketbra{\Psi^+}{\Psi^+} + \epsilon\Id$ with $\Psi^\pm = (\ket{01}\pm\ket{10})/\sqrt2$. If a separable $J$ satisfies $(1-\delta)G \le J \le (1+\delta)G$ with $0 \le \delta < 1$, then $(1-\delta)\eta/2 - \delta\epsilon \le \sqrt{(1+\delta)^2(1+\epsilon)\epsilon}$. For fixed $0 \le \delta < 1$, this fails when $\eta > 0$ and $\epsilon = o(\eta^2)$. (If $1 - \delta \le \epsilon/(1+\epsilon)$, then $J = \epsilon\Id$ works, so some bound on $\delta$ is needed.)
+  \item Let $0 < \eta \le \tfrac12$, $0 < \epsilon \le \tfrac14$, $\psi = \sqrt{1-\eta}\ket{00} + \sqrt{\eta}\ket{11}$ and $G = (1-4\epsilon)\ketbra{\psi}{\psi} + \epsilon\Id$. Every separable $J$ with $J \le MG$ has $\Tr J \le 3M\epsilon/\eta$.
+\end{enumerate}
+So no two-sided, or one-sided-from-below, relative separable approximation holds against all inputs. A working argument must use the restricted class of transfer weights; their ball bound forbids projecting onto $\psi^\perp$.
+\end{proposition}
+
+\begin{proof}
+(a) Testing with $\Psi^\pm$ gives $2\operatorname{Re}J_{01,10} = \langle\Psi^+|J|\Psi^+\rangle - \langle\Psi^-|J|\Psi^-\rangle \ge (1-\delta)(\eta+\epsilon) - (1+\delta)\epsilon$. Separable states have positive partial transpose, and the partial transpose moves $J_{01,10}$ into the $\{00,11\}$ block, so $\abs{J_{01,10}}^2 \le J_{00,00}J_{11,11} \le (1+\delta)^2(1+\epsilon)\epsilon$.
+(b) For a product unit vector $v$, $\abs{\langle\psi|v\rangle}^2 \le 1-\eta$ (the largest Schmidt coefficient), so $\langle v|\psi\rangle\langle\psi|v\rangle \le \frac{1-\eta}{\eta}\langle v|(\Id - \ketbra{\psi}{\psi})|v\rangle$. Summing over a product decomposition of $J$,
+\[
+  \Tr J \le \Bigl(1 + \tfrac{1-\eta}{\eta}\Bigr)\Tr\bigl[J(\Id - \ketbra{\psi}{\psi})\bigr] \le \tfrac{1}{\eta}\,M\Tr\bigl[G(\Id - \ketbra{\psi}{\psi})\bigr] = \tfrac{3M\epsilon}{\eta}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[B5: a sum of product weights is a product weight with a cat-state resource]
+\label{prop:bar-B5}
+Let $R_k = \bigotimes_iR_{k,i} > 0$ for $k = 1,2$, and $Q := (R_1^2 + R_2^2)/2$. For Hermitian $X$ on $U$, put $e_{kl} := \trnorm{R_kXR_l}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\trnorm{\sqrt{Q}X\sqrt{Q}} \le \tfrac12(e_{11} + e_{22}) + e_{12}$.
+  \item Give each arm a qubit $b_i$, and let $\widehat R := \bigotimes_i\bigl(\ketbra00_{b_i}\otimes R_{1,i} + \ketbra11_{b_i}\otimes R_{2,i}\bigr)$, a product across arms. Let $\mathrm{GHZ}_p := (\ket{0\cdots0} + \ket{1\cdots1})/\sqrt2$. Then $\widehat R(\ketbra{\mathrm{GHZ}_p}{\mathrm{GHZ}_p}\otimes X)\widehat R$ is supported on $\operatorname{span}\{\ket{0\cdots0},\ket{1\cdots1}\}\otimes\cH_U$, and is isometrically equivalent to $\sqrt{Q}X\sqrt{Q}$: it equals $\mathcal{V}\sqrt{Q}X\sqrt{Q}\mathcal{V}^\dagger$ for an isometry $\mathcal{V}$.
+\end{enumerate}
+Consequently, for a fixed common error $X = \rho - S$, the joint test differs from the two product tests only through the cross term $e_{12}$, equivalently through the GHZ coherence. If the GHZ resource is dephased to $\tfrac12(\ketbra{0\cdots0}{0\cdots0} + \ketbra{1\cdots1}{1\cdots1})$, the result is the mixture $\tfrac12(R_1XR_1\oplus R_2XR_2)$, whose trace norm is $\tfrac12(e_{11}+e_{22})$. Small separate infima $d_\rho(R_1^2)$ and $d_\rho(R_2^2)$, attained with unrelated comparisons $S_1 \ne S_2$, do not by themselves give a common $S$ with small $e_{11}$ and $e_{22}$.
+\end{proposition}
+
+\begin{proof}
+Put $\mathcal{A} := (\ket0\otimes R_1 + \ket1\otimes R_2)/\sqrt2 : \cH_U \to \C^2\otimes\cH_U$. Then $\mathcal{A}^\dagger\mathcal{A} = Q$, so $\mathcal{A} = \mathcal{V}\sqrt{Q}$ with $\mathcal{V}$ an isometry, and $\trnorm{\sqrt{Q}X\sqrt{Q}} = \trnorm{\mathcal{A}X\mathcal{A}^\dagger}$.
+For (a), $\mathcal{A}X\mathcal{A}^\dagger = \tfrac12\sum_{k,l\in\{1,2\}}\ketbra{k-1}{l-1}\otimes R_kXR_l$; bound the trace norm by the sum over blocks.
+For (b), $\widehat R(\ketbra xy\otimes X)\widehat R = \ketbra xy\otimes R_xXR_y$ for $x,y \in \{0\cdots0, 1\cdots1\}$. This identifies the compression with $\mathcal{A}X\mathcal{A}^\dagger$.
+\end{proof}
+
+\paragraph{B6. Every product test passes while a two-term sum fails (main black-box barrier).}
+\Cref{prop:hidden} constructs, for every large $m$, a full-rank state $\rho$ with positive partial transpose on two arms of $O(m)$ qubits, together with product weights $Q_0, Q_1$, such that:
+\begin{itemize}
+  \item for every positive product $P$, $\trnorm{\sqrt{P}(\rho - S)\sqrt{P}} \le \frac{\sqrt{\epsilon}}{1-\sqrt{\epsilon}}\Tr(P\rho)$, with $\epsilon = e^{-m}$ and one common separable $S$;
+  \item $Q_0$, $Q_1$ and $(Q_0 + Q_1)/2$ satisfy the ball bound with a fixed constant;
+  \item yet $d_\rho((Q_0+Q_1)/2) \ge 1/2000$.
+\end{itemize}
+Hence~\cite[(3.2)]{GoI} cannot be deduced from the separate product tests alone, even with ball control and PPT-level relative control. B6 rules out this product-tests-only inference; it does not rule out every argument that avoids microscopic structure. In the language of \Cref{prop:bar-B5}, with the common comparison $S$ of \Cref{prop:hidden} and $X = \rho - S$, the terms $e_{11}$ and $e_{22}$ tend to zero as $m \to \infty$, while $d_\rho(Q)$ stays at least $1/2000$; so the cross term $e_{12}$ cannot tend to zero. The state is abstract (in fact, as noted in \Cref{rem:hidden-scope}, a single-site flag-flip relative-entropy check excludes this particular flag construction as a fixed-$(\beta,J)$ bounded-strength local Gibbs marginal for large $m$). \Cref{thm:D} shows that the mechanism cannot persist in Gibbs states for the weights it covers. A proof of the general input must use microscopic structure of the Gibbs state.
+
+\begin{proposition}[B7: a single-block lower bound]
+\label{prop:bar-B7}
+Fix a product basis on two arms, configurations $s = (s_1,s_2)$ and $s' = (s_1',s_2')$ with $s_1 \ne s_1'$ and $s_2 \ne s_2'$, and write $\gamma_1 := \rho(s_1s_2')$ and $\gamma_2 := \rho(s_1's_2)$ for the diagonal entries, assumed positive. Define
+\[
+  \mathrm{PR}_\rho(s,s') := \frac{\abs{\langle s|\rho|s'\rangle}^2}{\gamma_1\gamma_2} .
+\]
+Then:
+\begin{itemize}
+  \item every separable $\sigma$ has $\mathrm{PR}_\sigma \le 1$;
+  \item $\mathrm{PR}$ is invariant under diagonal product congruences;
+  \item for every $Q$ diagonal in this basis, with entries $q(\cdot)$,
+  \[
+    d_\rho(Q) \ge 2\bigl(\sqrt{\mathrm{PR}_\rho} - 1\bigr)\,x
+  \]
+  for every $x$ with $0 \le x \le \min\bigl\{q(s_1s_2')\gamma_1,\ q(s_1's_2)\gamma_2,\ \sqrt{q(s)q(s')\gamma_1\gamma_2}\bigr\}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Partial transposition maps $\langle s|\sigma|s'\rangle$ to the $(s_1s_2', s_1's_2)$ entry of $\sigma^{T_2}$, whose diagonal entries are $\gamma_1,\gamma_2$. Positivity of $\sigma^{T_2}$ gives $\mathrm{PR}_\sigma \le 1$. Invariance under diagonal product congruences is immediate.
+For the bound, let $a := x/\gamma_1$, $b := x/\gamma_2$ and choose the phase $\varphi$ so that $e^{i\varphi}\langle s'|\rho|s\rangle \ge 0$. Put
+\[
+  W := a\ketbra{s_1s_2'}{s_1s_2'} + b\ketbra{s_1's_2}{s_1's_2} - \sqrt{ab}\bigl(e^{i\varphi}\ketbra{s}{s'} + \text{h.c.}\bigr).
+\]
+\begin{itemize}
+  \item On product vectors, $\langle W\rangle \ge a\abs{u_1v_2'}^2 + b\abs{u_1'v_2}^2 - 2\sqrt{ab}\abs{u_1v_2'}\abs{u_1'v_2} \ge 0$, so $W$ is block-positive.
+  \item $-Q \le W \le Q$ holds when $a \le q(s_1s_2')$, $b \le q(s_1's_2)$ and $ab \le q(s)q(s')$.
+  \item $-\Tr(\rho W) = 2\sqrt{ab}\abs{\langle s|\rho|s'\rangle} - a\gamma_1 - b\gamma_2 = 2x(\sqrt{\mathrm{PR}_\rho} - 1)$.
+\end{itemize}
+Conclude by~\cite[(2.4)]{GoI}.
+\end{proof}
+
+Thus~\cite[(3.2)]{GoI} forces $\mathrm{PR} \le 1 + o(1)$ on every single block for which the minimum defining the range of $x$ is $\Omega(1)$ under some admissible diagonal weight. A single configuration pair rarely does, and \Cref{prop:hidden} shows that product matrix elements alone do not capture the obstruction. We expect the operative condition to be a sector-level relative property, measured in the norm dual to block-positivity. Conjecturally, it lies strictly between trace-norm separability (\cite[Theorem~4.1]{GoI}) and two-sided Loewner factorization (false for general states by \Cref{prop:bar-B4}). We have not shown that either inclusion is strict for the class of microscopic Gibbs states.
+For a \emph{fixed} weight $Q$, $d_\rho(Q)$ is convex in $\rho$. Hence classical mixtures of states that each satisfy the bound at the same $Q$ also satisfy it, and classical order creates no violation by itself (consistent with Litmus Test~L3). Engine weights may depend on the state; this remark concerns a fixed $Q$.
+
+\paragraph{B8. Fixed-comparison window floor (heuristic floor).}
+Consider comparisons of the form $\sigma = \int F_uX_{a(u)}F_u\,\dd u$, with $F_u = \bigotimes_if(A_i - u_i)$, $f$ smooth (say $C^4$ with integrable derivatives), $\int f^2 = 1$, and a comparison $X_a$ that is \emph{fixed} on each region $a$ of the $u$-space. For eigenvalues $y, y'$ of $A_i$ whose window overlap lies wholly inside one comparison cell (in all coordinates), the $(y,y')$ coherence of $X_a$ is multiplied by
+\[
+  \phi(y - y') = \int f(w)f(w + y - y')\,\dd w = 1 - \tfrac12\norm{f'}_2^2(y-y')^2 + O\bigl((y-y')^4\bigr),
+\]
+and a window of width $\Delta$ has $\norm{f'}_2^2 \ge c/\Delta^2$. Pulling out the window costs $e^{p\Delta}$ against single-test accuracy $e^{-c_0g}$, which forces $\Delta \le c_0g/p$. Suppose the $A_i$ carry $\Omega(1)$ coherent mass at eigenvalue spread $s$ with $1 \lesssim s \ll \Delta$; this fails, for instance, in classical states. Then the error is at least of order $s^2/\Delta^2 \ge c/g^2$: a polynomial floor, far above the required $e^{-cg}$. Without a witness or non-cancellation argument, this is only a heuristic floor, and we record it as such. Near cell boundaries the integral is truncated and mixes different comparisons, so the factorization above does not hold. An earlier window method with fixed comparisons indeed reached only $C/\log g$. The proof of \Cref{thm:D} evades the floor with \emph{branch-dependent} comparisons. Measuring the mirror observable on the purifying copy gives an exact decomposition $\rho = \sum_u\rho_u$, with no dephasing.
+
+\begin{proposition}[B9: label-provenance obstructions]
+\label{prop:bar-B9}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{(Recovered labels.)} Let $M_1$, $M_2$ and $Z$ be independent fair bits, and put $N_1 = N_2 = Z$. Record the labels $L_i = M_i \oplus Z$. Then regenerate the collars as $N_1 = N_2 = Z'$ from a fresh fair bit $Z'$. The unlabelled law of $M_1M_2N_1N_2$ is unchanged, and the result is a product between $M_1M_2$ and $N_1N_2$ given $L$. But $I(L_2:M_1\mid M_2N_1N_2L_1)$ jumps from $0$ to $\log 2$. So small label costs~\eqref{eq:bar-b} do not transfer through reconstructions that reproduce only the unlabelled state.
+  \item \emph{(Collider labels.)} Let $M,N,Z$ be independent fair bits, with collars $B^- = (M,Z)$ and $B^+ = (N,Z)$, and labels $\ell^- = M\wedge Z$, $\ell^+ = N\wedge Z$. Replacing the law of $(M,N)$ given $\ell$ by the product of its conditional marginals gives $P(M,N) = (9,11,11,9)/40$, with Shannon entropy $1.9928 < 2$ bits. Labels generated \emph{between} the two sides act as colliders, and the product replacement loses hub entropy.
+  \item \emph{(Dominated branches.)} Let $0 < a < 1/\sqrt2$, $\psi = \sqrt{1-a^2}\ket{00} + a\ket{11}$ and $\rho = (1-\delta)\ketbra\psi\psi + \delta\Id/4$ with $0 \le \delta \le 1$. Then $\trnorm{\rho - \ketbra{00}{00}} \le 2a + 2\delta$. Yet every separable state $\sigma$ with $q\sigma \le \rho$ has $q \le 3\delta/(4a^2)$. So trace-norm closeness to a product does not give a dominated product branch of large weight. \Cref{cor:bar-herald} needs a heralded branch whose failure probability $1-q$ is exponentially small. Its penalty $-\log q + p\,h_2(q)/q$ diverges as $q \downarrow 0$, is of order one when $q$ stays bounded away from $0$ and $1$, and is exponentially small in $g$ only when $1 - q$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Before regeneration, $M_1 = L_1\oplus N_1$ is determined by the conditioning, so the conditional information is $0$. After regeneration, $Z'$ is independent of everything else. Given $(M_2, Z', L_1)$, $L_2 = M_2\oplus L_1\oplus M_1$ is a function of $M_1$, while $M_1 = L_1\oplus Z$ is unbiased. So the information equals $\log 2$.
+(b) $\Pr[\ell = (0,0)] = 5/8$, and given $\ell = (0,0)$ the law of $(M,N)$ is $(2,1,1,1)/5$, with marginals $(3/5, 2/5)$. The other three label values determine $(M,N)$. Hence the product replacement gives $\tfrac58(9,6,6,4)/25 + \tfrac18(0,1,1,1) = (9,11,11,9)/40$.
+(c) The trace bound is the triangle inequality. Every product unit vector has overlap at most $1-a^2$ with $\psi$, so $\Tr[\sigma(\Id - \ketbra\psi\psi)] \ge a^2$. Hence $qa^2 \le \Tr[\rho(\Id - \ketbra\psi\psi)] = 3\delta/4$.
+\end{proof}
+
+A further obstruction is qualitative. Measuring the reference copy of a bridge keeps the decomposition $\gamma = \sum_l\gamma_l$ exact. For the rotated purification $\ket{\gamma^s}$, $s = \tfrac12 + it$, the branches are $\gamma_l = \gamma^s\,\Pi_l^{T}\gamma^{\bar s}$; for $\ket{\sqrt\gamma}$ ($t = 0$) this is $\sqrt\gamma\,\Pi_l^{T}\sqrt\gamma$. But this pins the bridge at a single imaginary-time slice, which by itself does not make the two sides conditionally independent. Thus B9 separates three ingredients of the variational route:
+\begin{itemize}
+  \item a \emph{dominated} (lower-Loewner) branch of weight $1 - e^{-\Omega(g)}$ if postselection is used, controlling the $D$ term;
+  \item \emph{per-bridge provenance}, controlling $b$; this part is settled by \cite[Proposition~7.5]{GoI};
+  \item the \emph{prefix (steering) condition} \textup{(P)}, which neither domination nor provenance supplies. This is the open input of \Cref{sec:barriers-open}.
+\end{itemize}
+
+\begin{proposition}[B10: stoquasticity helps only for unsigned weights]
+\label{prop:bar-B10}
+Let $V \ge 0$ entrywise in a product basis of two $d$-dimensional registers, with $\opnorm{V} \le 1$. Let $u = d^{-1/2}\sum_j\ket j$. Then $\langle u\otimes u|V|u\otimes u\rangle \ge \hsnorm{V}^2/d^2$. Hence no entrywise nonnegative coherence block can realize the mechanism of \Cref{prop:hidden}, which needs product matrix elements far below $\hsnorm{V}^2/d^2$.
+\end{proposition}
+
+\begin{proof}
+$\langle u\otimes u|V|u\otimes u\rangle = d^{-2}\sum V_{jk,j'k'}$. Since $0 \le V_{jk,j'k'} \le 1$, each entry dominates its square.
+\end{proof}
+
+This gives no leverage for the corner input as it stands. The weights produced by the construction are frames and ratio operators (inverse square roots of marginals). Even for stoquastic $H$, the construction does not guarantee that $\sqrt{Q}\rho\sqrt{Q}$ is entrywise nonnegative in the stoquastic basis.
+
+\subsection{How \texorpdfstring{\Cref{thm:D}}{Theorem D} Avoids the Barriers}
+\label{sec:barriers-D}
+
+\Cref{thm:D} gives $d_\rho(Q) \le Ce^{-cg}$, at every $T > 0$, in the planar widening geometry with $\log(2H_{\mathrm{side}}) = O(g)$, or in ordinary separated geometry in fixed dimension with $\log n \le c_*g$. It covers three classes of weights:
+\begin{itemize}
+  \item (D1) $(\Id + e^{A})/2$, with $A = \sum_iA_i$ bounded finite-range line sums of any length;
+  \item (D2) non-commuting product pairs $F^\dagger(\Id + e^{A})F/2$, under the budget $\min(u,\sqrt{vw}) \le C_0(v+g)$;
+  \item (D3) mixtures $F^\dagger[\int e^{A(\theta)}\dd\pi(\theta)]F$ over commuting families, with budgets $v_r \le C_0g$ and $\min(u_r,\sqrt{v_rw}) \le C_0g$.
+\end{itemize}
+Each mixture component $Q_a$ is normalized separately, $\Tr(\rho Q_a) = 1$. The coefficients $u, v, w$ are counted in the canonical expansion in distinct non-identity strings. \Cref{tab:barriers-D} shows how its proof relates to each barrier.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+Barrier & Status for \Cref{thm:D} & Mechanism \\
+\midrule
+B4 (two-sided failure) & not needed & one-sided pre-weighting distance $d_\rho$, not Loewner order \\
+B5 (cross term) & handled & sums of the covered forms are treated directly through the exact reference-copy decomposition, not through separate product tests \\
+B6 (black-box) & avoided for these weights & thermal mirror: $A - \erf(\sigma\ad_H)A$ and its $\Omega$-conjugate are quasi-local; the abstract state of \Cref{prop:hidden} has no such structure \\
+B7 (relative property) & supplied & exponential concentration of $A_i - D_i^{T}$ on the doubled vector, and a decay-free variance bound $(\log Z)'' \ge c_0\sum_ja_j^2$ \\
+B8 (window floor) & evaded & reference-copy labels; exact branch decomposition; sharp product cutoffs \\
+B9 (label provenance) & not encountered & no entropy gluing; doubled separability (\cite[Proposition~4.3]{GoI}) is used test by test \\
+union over mixtures & evaded & soft assignment $p_a \propto \pi_ae^{h_a}$ cancels each Radon--Nikodym factor (\Cref{sec:joint-tests}) \\
+\bottomrule
+\end{tabular}
+\caption{How the proof of \Cref{thm:D} relates to the barriers of \Cref{sec:barriers-catalogue}.}
+\label{tab:barriers-D}
+\end{table}
+
+The weights actually tested by the construction are not of these forms. In \cite[Section~3]{GoI} the shielded inputs come from an \emph{arbitrary} positive test $Y' \ge 0$ on the far tiles, tensored with the identity on the shielding ring; such a test may be an entangled projector. Before normalization, $Q_X$ is the image of $Y'$ under one fixed completely positive map from the far tiles to the contacts: the whitened steering map $Y' \mapsto G_v^{-1/2}\Tr_{\ne v}[\tau(\Id\otimes Y')]G_v^{-1/2}$ followed by the transfer map $X \mapsto \widetilde Q_X$ of~\cite[(3.7)]{GoI}. The normalizations are nonlinear. The shielded weight is paired with an arbitrary normalized penalty weight $Q_Y$. Both are in general joint across the arms, already for the trivial outside test, and they are not exponentials of line sums. Two routes to the general case remain open; we do not claim the list is exhaustive.
+\begin{itemize}
+  \item Extend the reference-copy and soft-assignment mechanism of \Cref{thm:D} to families of non-commuting components with unbounded coefficient budgets.
+  \item Supply the collar-steering input of \Cref{sec:barriers-open}.
+\end{itemize}
+By B6, any route must use more than the separate product tests. By B3, a single Markov bound does not supply the second route; whether the simultaneous Markov bounds do is open.
+
+\appendix
+\setcounter{section}{1}
+
+\section{Auxiliary Proofs}
+\label{app:details}
+
+\subsection{All Product Tests Pass While a Two-Term Sum Fails}
+\label{app:hidden}
+
+This appendix proves the black-box barrier B6 of \Cref{sec:barriers-catalogue}. The construction uses coherence between two flag sectors that is spread over a large spectator register. Its product matrix elements are therefore tiny, while its normalized squared Hilbert--Schmidt mass $\Tr(V^\dagger V)/D$ is of order one.
+
+\begin{proposition}[Hidden coherence]
+\label{prop:hidden}
+For every sufficiently large $m$, put $\epsilon := e^{-m}$. There is a state $\rho$ on two arms, each consisting of $O(m)$ qubits, together with weights $Q_0 = \Id$ and $Q_1$, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\rho$ is full rank, with $\lambda_{\min}(\rho) \ge e^{-O(m)}$, and has positive partial transpose;
+  \item there is one separable $S$ such that, for every positive product operator $P = P_1\otimes P_2$,
+  \[
+    \trnorm{\sqrt{P}(\rho - S)\sqrt{P}} \le \frac{\sqrt\epsilon}{1-\sqrt\epsilon}\Tr(P\rho);
+  \]
+  \item $Q_1$ is a product of on-site diagonal positive operators: each flag factor has eigenvalues $e^{\pm1/2}$ (strength bounded independently of $m$), and each register factor is the identity. It satisfies $\Tr(\rho Q_1) = 1$, and $Q_0$, $Q_1$ and $Q := (Q_0+Q_1)/2$ satisfy the ball bound~\cite[(2.5)]{GoI} with an $m$-independent constant, once the flag qubits of each arm are placed along a line;
+  \item $d_\rho(Q) \ge 1/2000$.
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}[A matrix with small product matrix elements]
+\label{lem:hidden-V}
+Let $d := 2^{3m}$ and $D := d^2$. For all sufficiently large $m$ there is a matrix $V$ on $\C^d\otimes\C^d$ with
+\begin{equation}
+\label{eq:hidden-V}
+  \opnorm{V} \le 1,\quad \opnorm{V^{T_2}} \le 1,\quad \frac{\Tr(V^\dagger V)}{D} \ge \frac1{200},\quad
+  \sup_{a,b,c,e}\abs{\langle a\otimes b|V|c\otimes e\rangle} \le \frac{\sqrt\epsilon}{1000},
+\end{equation}
+where the supremum is over unit vectors in $\C^d$.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a $D\times D$ matrix of independent centered circular complex Gaussian entries with $\E\abs{G_{jk}}^2 = 1/D$. For fixed unit vectors $x, y$, the variable $\langle x|G|y\rangle$ has the same law as one entry, so $\Pr[\abs{\langle x|G|y\rangle} > t] = e^{-Dt^2}$. Partial transposition permutes entries, so $G^{T_2}$ has the same law as $G$.
+
+\emph{Operator norms.} A $\tfrac14$-net $\mathcal{N}$ of the unit sphere of $\C^D$ has at most $9^{2D}$ points, and $\opnorm{G} \le 2\max_{x,y\in\mathcal{N}}\abs{\langle x|G|y\rangle}$. Hence
+\[
+  \Pr[\opnorm{G} > 10] \le 9^{4D}e^{-25D}, \qquad \Pr[\opnorm{G^{T_2}} > 10] \le 9^{4D}e^{-25D} .
+\]
+
+\emph{Hilbert--Schmidt mass.} $\Tr(G^\dagger G)$ has mean $D$ and variance $1$, so by Chebyshev's inequality $\Pr[\Tr(G^\dagger G) < D/2] \le 4/D^2$.
+
+\emph{Product matrix elements.} Take $\tfrac18$-nets on the four unit spheres of $\C^d$, each of size at most $17^{2d}$. Replacing one of the four vectors by a net point changes $\langle a\otimes b|G|c\otimes e\rangle$ by at most $\tfrac18$ of the product supremum, since the other three vectors are still unit vectors. So the supremum is at most twice the maximum over the nets, and
+\[
+  \Pr\Bigl[\sup\abs{\langle a\otimes b|G|c\otimes e\rangle} > \tfrac{\sqrt\epsilon}{100}\Bigr] \le 17^{8d}\exp\Bigl(-\frac{D\epsilon}{40000}\Bigr).
+\]
+Since $D\epsilon/d = d\epsilon = (8/e)^m \to \infty$, this tends to zero.
+
+The four failure probabilities sum to less than one for large $m$, so some $G$ avoids all four failures. Take $V := G/10$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:hidden}]
+\emph{The state.} Each arm consists of $m$ flag qubits and a register $\C^d$ ($3m$ qubits). Let $\ket{\mathbf 0}$ and $\ket{\mathbf 1}$ be the all-zeros and all-ones flag words. For $i,j\in\{0,1\}$, let $J_{ij}$ be the isometry $\C^d\otimes\C^d \to \cH$ that attaches flag word $i$ to arm~1 and flag word $j$ to arm~2. Put $\Pi_{ij} := J_{ij}J_{ij}^\dagger$, $T := J_{00}VJ_{11}^\dagger$, $Z := 3+\epsilon$, and
+\[
+  \gamma := \frac{1}{ZD}\Bigl[\Pi_{00} + \Pi_{01} + \Pi_{10} + \epsilon\,\Pi_{11} + \sqrt\epsilon\,(T + T^\dagger)\Bigr].
+\]
+Then $\Tr\gamma = 1$. On the $\{00,11\}$ sectors, $\gamma$ is a $2\times2$ block operator with diagonal blocks $\Id$ and $\epsilon\Id$ and off-diagonal block $\sqrt\epsilon V$; it is positive because $\opnorm{V} \le 1$.
+Partial transposition of the whole second arm fixes the $\Pi_{ij}$. It maps $T$ to an operator from the $10$ sector to the $01$ sector, with matrix $V^{T_2}$. So $\gamma^{T_2}$ is positive because $\sqrt\epsilon\opnorm{V^{T_2}} \le 1$. Let $\gamma_0$ be $\gamma$ with $T$ and $T^\dagger$ removed; it is separable.
+
+Let $Q_1 := \bigotimes_{\text{flag qubits}}\operatorname{diag}(e^{-1/2}, e^{1/2})$, with the identity on the registers. On the four sectors $00, 01, 10, 11$ it takes the values $\epsilon, 1, 1, \epsilon^{-1}$. Since $T$ is off-diagonal between flag sectors, $\Tr(Q_1\gamma) = (\epsilon + 1 + 1 + 1)/Z = 1$.
+Let $\tau$ be the product state that is maximally mixed on the registers and diagonal on each flag qubit, with probability $\pi := (1 - e^{-1/2})/(e^{1/2} - e^{-1/2})$ of $\ket1$. Then $(1-\pi)e^{-1/2} + \pi e^{1/2} = 1$, so $\Tr(Q_1\tau) = 1$. Set
+\[
+  \rho := \tfrac{1}{100}(99\gamma + \tau), \qquad S := \tfrac{1}{100}(99\gamma_0 + \tau).
+\]
+
+\emph{(i)} $\rho \ge \tau/100$, and $\tau$ has minimal eigenvalue $e^{-O(m)}$ on $8m$ qubits. Partial-transpose positivity follows from that of $\gamma$ and $\tau$.
+
+\emph{(ii)} For $P = P_1\otimes P_2 \ge 0$, let $a_i$ be the trace of the flag-word-$i$ diagonal block of $P_1$, and $b_j$ that of $P_2$. H\"older's inequality and $\opnorm{V} \le 1$ give
+\[
+  \trnorm{\sqrt{P}\,T\sqrt{P}} \le \hsnorm{\sqrt{P}J_{00}}\,\opnorm{V}\,\hsnorm{J_{11}^\dagger\sqrt{P}} \le \sqrt{a_0b_0a_1b_1} .
+\]
+Also $ZD\Tr(P\gamma_0) \ge \Tr(P(\Pi_{01} + \Pi_{10})) = a_0b_1 + a_1b_0 \ge 2\sqrt{a_0b_0a_1b_1}$. Since $\rho - S = \frac{99}{100}\sqrt\epsilon\,(T + T^\dagger)/(ZD)$, it follows that
+\[
+  \trnorm{\sqrt{P}(\rho - S)\sqrt{P}} \le \sqrt\epsilon\,\Tr(PS) \le \frac{\sqrt\epsilon}{1-\sqrt\epsilon}\Tr(P\rho),
+\]
+where the last step uses $\Tr(PS) \le \Tr(P\rho) + \trnorm{\sqrt P(\rho - S)\sqrt P}$.
+
+\emph{(iii)} $\Tr(Q_0\rho) = \Tr(Q_1\rho) = 1$. Place the flag qubits of each arm along a line. A ball of radius $r$ then contains $O(1+r)$ flag qubits, and $\sqrt{Q_1}$ is a product of single-site factors with condition number $e^{1/2}$. Hence $\opnorm{\sqrt{Q_1}^{\pm1}O\sqrt{Q_1}^{\mp1}} \le e^{C(1+r)}\opnorm{O}$ for $O$ in that ball. This is the Loewner inequality $O^\dagger Q_1O \le e^{2C(1+r)}\opnorm{O}^2Q_1$, which is linear in the weight, so it passes to $Q$ (compare \Cref{lem:bar-witness}(a)). The global condition number $e^{2m}$ of $Q_1$ is allowed to grow.
+
+\emph{(iv)} Let
+\[
+  W := \tfrac{1}{1000}(\Pi_{01} + \Pi_{10}) - \epsilon^{-1/2}(T + T^\dagger).
+\]
+Write a product vector as $\phi_1\otimes\phi_2$, and let $a_i$ ($b_j$) be the norm of the flag-word-$i$ ($j$) component of $\phi_1$ ($\phi_2$); the register vectors of different components need not coincide. By~\eqref{eq:hidden-V} and the arithmetic--geometric mean inequality,
+\[
+  \epsilon^{-1/2}\abs{\langle\phi_1\phi_2|T + T^\dagger|\phi_1\phi_2\rangle} \le \tfrac{2}{1000}a_0b_0a_1b_1 \le \tfrac{1}{1000}(a_0^2b_1^2 + a_1^2b_0^2),
+\]
+so $W$ is block-positive.
+Next, $T^2 = 0$ and $\Tr(TT^\dagger) = \Tr(V^\dagger V) \ge D/200$. Hence
+\[
+  \Tr(W\gamma) = \frac{1}{Z}\Bigl(\frac{2}{1000} - \frac{2\Tr(V^\dagger V)}{D}\Bigr) \le -\frac{0.008}{Z},
+\]
+while $\Tr(W\tau) \le 1/1000$ because $\tau$ is diagonal in the flags. With $Z \le 4$, this gives $\Tr(W\rho) \le -0.0019$.
+On the $01$ and $10$ sectors, $Q = 1$. On the $\{00,11\}$ sectors, $Q = \operatorname{diag}((1+\epsilon)/2,\, (1+\epsilon^{-1})/2)$, and $\sqrt{Q_{00}Q_{11}} = (1+\epsilon)/(2\sqrt\epsilon)$. Therefore
+\[
+  \opnorm{Q^{-1/2}WQ^{-1/2}} \le \max\Bigl\{\tfrac{1}{1000},\ \tfrac{2\opnorm{V}}{1+\epsilon}\Bigr\} \le 2 .
+\]
+So $W/2$ is block-positive with $-Q \le W/2 \le Q$, and~\cite[(2.4)]{GoI} gives $d_\rho(Q) \ge 0.0019/2 > 1/2000$.
+\end{proof}
+
+\begin{remark}
+\label{rem:hidden-scope}
+Two features of the construction matter.
+\begin{itemize}
+  \item The large spectator registers are needed for this construction. At fixed $D$, the bound on product matrix elements forces $\Tr(V^\dagger V)/D \le D\epsilon/10^6$, so the witness would lose its constant margin. We do not claim that every example of this kind needs large registers.
+  \item The state is abstract, and this particular flag-qubit realization can in fact be excluded as a marginal of a fixed-$(\beta, J)$ bounded-strength local Gibbs state $\rho_\beta$ for large $m$: for any single-site unitary $X$, data processing gives $D(X\rho_\beta X^\dagger \Vert \rho_\beta) = \beta\Tr[\rho_\beta(X^\dagger H X - H)] \le 2\beta J$, whereas flipping one flag qubit on arm~1 and applying binary relative-entropy monotonicity to the event $E = \{10\dots 0\}$ (which has probability $p = \frac{1}{100}\pi(1-\pi)^{m-1}$ in $\rho$ and $q \ge \frac{99}{100}\frac{2}{3+e^{-m}} \ge 0.495$ in $X\rho X^\dagger$) gives $D(X\rho X^\dagger \Vert \rho) \ge q\log(1/p) - \log 2 = \Omega(m)$, contradicting fixed $\beta, J$. The obstruction therefore rules out deducing~\cite[(3.2)]{GoI} from product tests as a black box, while leaving open (and underscoring the need for) microscopic Gibbs arguments such as \Cref{thm:D}.
+\end{itemize}
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every claim in this paper and assumes full responsibility for its correctness.
+
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{HJPW04}
+
+\bibitem[Ara69]{Araki1969}
+Huzihiro Araki.
+\newblock {Gibbs} states of a one dimensional quantum lattice.
+\newblock {\em Communications in Mathematical Physics}, 14:120--157, 1969.
+
+\bibitem[BLMT24]{BakshiLiuMoitraTang2024}
+Ainesh Bakshi, Allen Liu, Ankur Moitra, and Ewin Tang.
+\newblock High-temperature {Gibbs} states are unentangled and efficiently
+  preparable.
+\newblock \texttt{arXiv:2403.16850}, 2024.
+
+\bibitem[BMT26]{BakshiMoitraTan2026}
+Ainesh Bakshi, Ankur Moitra, and Xinyu Tan.
+\newblock Algorithmic aspects of the {Fermi--Hubbard} model.
+\newblock \texttt{arXiv:2604.08408v2}, 2026.
+
+\bibitem[CSW12]{ChristandlSchuchWinter2010}
+Matthias Christandl, Norbert Schuch, and Andreas Winter.
+\newblock Entanglement of the antisymmetric state.
+\newblock {\em Communications in Mathematical Physics}, 311(2):397--422, 2012.
+\newblock \texttt{arXiv:0910.4151}.
+
+\bibitem[Has11]{Hastings2011}
+Matthew~B. Hastings.
+\newblock Topological order at nonzero temperature.
+\newblock {\em Physical Review Letters}, 107(21):210501, 2011.
+\newblock \texttt{arXiv:1106.6026v2}.
+
+\bibitem[HJPW04]{HaydenJozsaPetzWinter2004}
+Patrick Hayden, Richard Jozsa, D{\'e}nes Petz, and Andreas Winter.
+\newblock Structure of states which satisfy strong subadditivity of quantum
+  entropy with equality.
+\newblock {\em Communications in Mathematical Physics}, 246(2):359--374, 2004.
+\newblock \texttt{arXiv:quant-ph/0304007}.
+
+\bibitem[ILW08]{IbinsonLindenWinter2008}
+Ben Ibinson, Noah Linden, and Andreas Winter.
+\newblock Robustness of quantum {Markov} chains.
+\newblock {\em Communications in Mathematical Physics}, 277(2):289--304, 2008.
+\newblock \texttt{arXiv:quant-ph/0611057}.
+
+\bibitem[JRS{\etalchar{+}}18]{JungeRennerSutterWildeWinter2018}
+Marius Junge, Renato Renner, David Sutter, Mark~M. Wilde, and Andreas Winter.
+\newblock Universal recovery maps and approximate sufficiency of quantum
+  relative entropy.
+\newblock {\em Annales Henri Poincar{\'e}}, 19(10):2955--2978, 2018.
+\newblock \texttt{arXiv:1509.07127}.
+
+\bibitem[Kim26a]{Kim2026}
+Isaac~H. Kim.
+\newblock Global {Markov} property of quantum {Gibbs} states.
+\newblock Preprint (UC Davis), \texttt{hexagon:2612.03328v1}, 2026.
+
+\bibitem[Kim26b]{LKim2026}
+Leeseok Kim.
+\newblock Rapid mixing of quantum spin chains at any finite temperature.
+\newblock \texttt{arXiv:2610.01190v1}, 2026.
+
+\bibitem[KYL26]{KimYangLee2026}
+Andrew~D. Kim, Tai~Hsuan Yang, and Jong~Yeon Lee.
+\newblock High-temperature {Gibbs} states are uniformly {Markovian} and
+  trivial.
+\newblock \texttt{arXiv:2611.26626v1}, 2026.
+
+\bibitem[NK26]{NishikawaKuwahara2026}
+Hideaki Nishikawa and Tomotaka Kuwahara.
+\newblock Global {Markovianity} of two-dimensional quantum {Gibbs} states:
+  Quasi-locality of quantum belief propagation and its limitations.
+\newblock \texttt{arXiv:2612.25936}, 2026.
+
+\bibitem[RS26]{RouzeStilckFranca2026}
+Cambyse Rouz{\'e} and Daniel {Stilck Fran{\c{c}}a}.
+\newblock Rapid mixing of {Gibbs} samplers via quantum {Dobrushin--Shlosman}
+  conditions.
+\newblock \texttt{arXiv:2610.03578v2}, 2026.
+
+\bibitem[{\v{S}}MBB25]{SmidMBB2025NatComm}
+{\v{S}}t{\v{e}}p{\'a}n {\v{S}}m{\'i}d, Richard Meister, Mario Berta, and
+  Roberto Bondesan.
+\newblock Polynomial-time quantum {Gibbs} sampling for the weak and strong
+  coupling regime of the {Fermi--Hubbard} model at any temperature.
+\newblock {\em Nature Communications}, 16:10736, 2025.
+
+\bibitem[{\v{S}}MBB26]{SmidMBB2025Rapid}
+{\v{S}}t{\v{e}}p{\'a}n {\v{S}}m{\'i}d, Richard Meister, Mario Berta, and
+  Roberto Bondesan.
+\newblock Rapid mixing of quantum {Gibbs} samplers for weakly-interacting
+  quantum systems.
+\newblock \texttt{arXiv:2510.04954v3} (submitted December 10, 2026), 2026.
+
+\bibitem[TZ25]{TongZhan2025}
+Yu~Tong and Yongtao Zhan.
+\newblock Fast mixing of weakly interacting fermionic systems at any
+  temperature.
+\newblock {\em PRX Quantum}, 6(3):030301, 2025.
+\newblock \texttt{arXiv:2501.00443}.
+
+\bibitem[Win16]{Winter2016}
+Andreas Winter.
+\newblock Tight uniform continuity bounds for quantum entropies: Conditional
+  entropy, relative entropy distance and energy constraints.
+\newblock {\em Communications in Mathematical Physics}, 347:291--313, 2016.
+\newblock \texttt{arXiv:1507.07775}.
+
+\bibitem[I]{GoI}
+D.~Goel, \emph{Hastings's (2011) 2D Thermal Triviality Question Reduces to a Single Corner Inequality}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25371875}{doi:10.5281/zenodo.25371875}
+
+\bibitem[II]{GoII}
+D.~Goel, \emph{Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25371885}{doi:10.5281/zenodo.25371885}
+
+\end{thebibliography}
+
+\end{document}
