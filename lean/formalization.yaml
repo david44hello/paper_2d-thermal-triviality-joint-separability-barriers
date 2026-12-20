@@ -1,0 +1,213 @@
+version: v0.4
+project:
+  name: Hidden-coherence barrier for two-arm product-test separability
+  description: >-
+    The sole compared statement, HiddenCoherence.hidden_coherence_barrier,
+    imports only Mathlib with zero top-level custom definitions (using ten
+    explicit theorem-local let bindings), zero custom interface structures,
+    and zero custom axioms, and its proof in RegistrySolution uses zero open
+    proofs and only Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound) by privately importing the unconditional B6 proof modules
+    ThermalTriviality.Proofs.Hidden, ThermalTriviality.Proofs.HiddenMatrix
+    (which proves Lemma B.2 internally), and ThermalTriviality.Proofs.HiddenBall.
+    Formalizing Proposition B.1 (barrier B6) of the cited v3 preprint, Lean
+    proves two independently quantified results on two arms of m flag qubits
+    and 3m register qubits: (1) there exists c > 0 such that for all
+    sufficiently large m (with eps = e^(-m)) there exist a full-rank positive
+    partial transpose density matrix rho (rho >= e^(-c m) I) and one common
+    trace-one separable state S such that every positive product test
+    P_1 (x) P_2 satisfies the unhalved trace-norm bound
+    ||sqrt(P_1 (x) P_2) (rho - S) sqrt(P_1 (x) P_2)||_1 <=
+    (sqrt(eps) / (1 - sqrt(eps))) Tr((P_1 (x) P_2) rho), both diagonal weights
+    Q_0 = I and the flag tilt Q_1 satisfy Tr(Q_0 rho) = Tr(Q_1 rho) = 1, and
+    yet the pre-weighting separable distance (infimum over the unnormalized
+    separable cone) for their average (Q_0 + Q_1) / 2 is at least 1/2000; and
+    (2) for every m, every center x in Z, every radius r in N, every operator
+    O whose nonzero entries agree on every flag qubit with |k - x| > r on both
+    arms (in particular every O supported in the ball |k - x| <= r), and every
+    Q in {I, Q_1, (I + Q_1) / 2}, both conjugations sqrt(Q) O (sqrt(Q))^(-1)
+    and (sqrt(Q))^(-1) O sqrt(Q) have operator norm at most e^(2(1 + r)) ||O||,
+    independently of m. Lemma B.2 is proved internally via a finite sign-matrix
+    construction with cosh moment bounds and 1/8-nets rather than the paper's
+    complex Gaussian matrix. Theorem D, all lattice Gibbs-state claims, all
+    other barriers in the catalogue, and Remark B.3(ii) remain outside this
+    comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: [81P40, 81P45, 15A60, 15B48]
+sources:
+- title: "Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25371891
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25371891
+  relationship: formalizes
+  note: >-
+    Public v3 TeX (tag v3 at commit b7a900a891c2d0e5a512736df8e32b382399fdd2,
+    Zenodo v3 record https://zenodo.org/records/25436817), Section 9.5 barrier
+    B6 (lines 871-878) and Appendix B Proposition B.1 (lines 1004-1016, proof
+    lines 1048-1095, ball conjugation argument line 1074). Lemma B.2 (lines
+    1018-1046) is proved and used internally via sign matrices rather than the
+    paper's complex Gaussian random matrix.
+- title: "Hastings's (2011) 2D Thermal Triviality Question Reduces to a Single Corner Inequality"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25371875
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25371875
+  relationship: background
+  note: >-
+    Companion Part I introducing the pre-weighting separable distance d_rho(Q)
+    (Definition 2.4), its weak-duality display (2.4), and the ball conjugation
+    bound (2.5).
+- title: Topological order at nonzero temperature
+  authors: [Matthew B. Hastings]
+  id: 10.1103/PhysRevLett.107.210501
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.107.210501
+  relationship: background
+  note: >-
+    Formulates circuit-based thermal triviality for quantum lattice Gibbs
+    states and poses the open 2D noncommuting question motivating the barrier
+    analysis (arXiv:1106.6026).
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Hidden-coherence barrier for two-arm product-test separability
+  abstract: >-
+    Lean proves Proposition B.1 (barrier B6) on two arms of m flag qubits and
+    3m register qubits: there exists a single c > 0 such that for all
+    sufficiently large m (eps = e^(-m)), there exist a full-rank PPT state rho
+    (rho >= e^(-c m) I) and one trace-one separable state S such that every positive product test P_1 (x) P_2 passes
+    with unhalved trace-norm error <= (sqrt(eps)/(1 - sqrt(eps))) Tr((P_1 (x) P_2) rho)
+    and Tr(rho Q_0) = Tr(rho Q_1) = 1 for Q_0 = I and flag tilt Q_1, yet the
+    unnormalized-cone separable distance d_rho((Q_0 + Q_1)/2) >= 1/2000; and
+    for every m, x, r, and operator O whose nonzero entries agree on outside
+    flags |k - x| > r on both arms, both conjugations R^(+-1) O R^(-+1) (R = sqrt(Q))
+    have operator norm <= e^(2(1 + r)) ||O|| for Q in {I, Q_1, (I + Q_1)/2},
+    using only Mathlib definitions and Lean's three standard axioms.
+status:
+  completeness: partial
+  scope: >-
+    HiddenCoherence.hidden_coherence_barrier alone is compared.
+    RegistryChallenge imports only Mathlib, introduces zero top-level custom
+    definitions (using ten explicit theorem-local let bindings) and zero
+    custom interface structures, and contains one intentional comparison
+    placeholder. RegistrySolution uses the same public Mathlib imports and
+    privately imports only ThermalTriviality.Proofs.Hidden,
+    ThermalTriviality.Proofs.HiddenMatrix (which proves Lemma B.2 internally),
+    and ThermalTriviality.Proofs.HiddenBall, with zero open proofs and zero
+    custom axioms. Other modules of ThermalTriviality retained unchanged from
+    public v2/v3 remain outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Anthropic Claude (coordination) and OpenAI
+      Codex (proof authoring and independent cold verification) produced the
+      underlying ThermalTriviality formalization in the private release
+      retained unchanged in public v2 and v3, with independent read-only final
+      reading and public v2 unchanged-proof check on Google Gemini and public
+      v3 unchanged-proof and wording check on OpenAI Codex. A separate Google
+      Gemini session packaged the standalone Mathlib-only RegistryChallenge
+      statement and RegistrySolution wrapper. Separate OpenAI Codex sessions
+      handled packaging operations and independent verification of the
+      packaged statement, cold build, native replay, seven-run full export,
+      sandboxed Comparator runs (standard, paranoid, and standalone NanoDa
+      0.4.32), and changed-definition negative control; the independent
+      read-only reader from the original private release and public v3 check
+      returned on OpenAI Codex solely in a read-only reader capacity, with no
+      proof-authoring or verifier role in any stage. No human verification of
+      the Lean proof is claimed.
+fidelity:
+  divergences: >-
+    Formalizes Proposition B.1 (barrier B6) of public v3 (TeX lines 871-878,
+    1004-1016, and 1048-1095) with four documented details: (1) Lemma B.2 is
+    proved internally via real sign matrices +-1/(14 d) (giving Tr(V^dagger V)/D
+    = 1/196 >= 1/200 exactly), cosh moment bounds, and 1/8-nets of cardinality
+    <= 17^(2 N) (adapting Mathlib's Besicovitch.card_le_of_separated by
+    Sébastien Gouëzel) rather than the paper's complex Gaussian random matrix;
+    (2) Proposition B.1(ii) bounds the cross term by completing a square rather
+    than via Hölder's inequality; (3) the ball conjugation bound in conjunct
+    (2) holds for all m in N, both conjugation directions with explicit
+    constant e^(2(1 + r)), and every operator O whose nonzero entries agree on
+    outside flags |k - x| > r on both arms (allowing diagonal dependence on
+    outside flags, including every O supported in the ball |k - x| <= r);
+    (4) Theorem D, all lattice Gibbs-state claims, all other barriers in the
+    catalogue, and Remark B.3(ii) remain outside this comparison, and no
+    separate registry claim is made on Lemma B.2.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Separate independent OpenAI Codex sessions audited statement fidelity
+    against public v3 (Section 9.5 barrier B6 lines 871-878 and Appendix B
+    Proposition B.1 lines 1004-1016, proof 1048-1095) and passed independent
+    cold build, three-declaration standard-axiom audit, native leanchecker
+    replay (26 declaring modules plus one empty parent), seven export checker
+    runs on a 55,956-record export (462 entries covering 444 distinct safe
+    names, zero missing or skipped; both NanoDa versions reported one
+    axiom-display diagnostic and zero typechecker errors), sandboxed standard,
+    paranoid, and standalone NanoDa 0.4.32 lake comparator runs, and a
+    changed-definition negative control (altering the second qubit tilt from
+    exp(1/2) to exp(1/3), rejected as expected). The original private release
+    retained unchanged in public v2 and v3 received its independent read-only
+    final audit on Google Gemini and its public v3 unchanged-proof and wording
+    audit on OpenAI Codex; that same reader returned on OpenAI Codex solely
+    for read-only scope and statement confirmation with no proof-authoring or
+    verifier role in any stage.
+alignment:
+  namespace: HiddenCoherence
+  statements:
+  - source: >-
+      Proposition B.1 (barrier B6, public v3 TeX lines 871-878, 1004-1016,
+      1048-1095, and ball argument line 1074): (1) asymptotic existence (c > 0,
+      all sufficiently large m, eps = e^(-m)) of a full-rank PPT state rho
+      (rho >= e^(-c m) I) and one trace-one separable state S on two arms of m
+      flag qubits and 3m register qubits passing every positive product test
+      P_1 (x) P_2 in unhalved trace norm with error <= (sqrt(eps)/(1 - sqrt(eps))) * Tr((P_1 (x) P_2) rho),
+      with Tr(rho Q_0) = Tr(rho Q_1) = 1 for Q_0 = I and flag tilt Q_1, yet
+      unnormalized-cone pre-weighting separable distance d_rho((Q_0 + Q_1)/2) >= 1/2000;
+      (2) for all m in N, x in Z, r in N, every O whose nonzero entries agree
+      on outside flags |k - x| > r on both arms, and every Q in {I, Q_1, (I + Q_1)/2},
+      both conjugations sqrt(Q) O (sqrt(Q))^(-1) and (sqrt(Q))^(-1) O sqrt(Q)
+      have operator norm <= e^(2(1 + r)) ||O||.
+    lean: HiddenCoherence.hidden_coherence_barrier
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional finite-dimensional theorem using unhalved trace norm
+      Tr |X|, spectral operator norm, Hermitian functional calculus square root
+      cfc Real.sqrt, partial transpose on the second arm, and infimum over the
+      unnormalized separable cone. Lemma B.2 is proved internally via sign
+      matrices +-1/(14 d) and 1/8-nets rather than a complex Gaussian matrix.
+acknowledgements: >-
+  Uses Mathlib v4.35.0; the 1/8-net cardinality lemma in
+  ThermalTriviality/Proofs/HiddenNet.lean adapts Mathlib's
+  Besicovitch.card_le_of_separated (copyright (c) 2021 Sébastien Gouëzel,
+  Apache-2.0).

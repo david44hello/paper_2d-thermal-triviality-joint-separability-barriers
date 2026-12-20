@@ -1,34 +1,14 @@
-# Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs
+# Hidden-coherence barrier for two-arm product-test separability
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 18, 2026 UTC; This version: December 20, 2026 UTC; explicit LaTeX cross-references for cross-compiler portability; Lean 4 formalization unchanged at tag `v2`)  
-**Series:** Part III of three companion papers sharing one numbering  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25436817](https://doi.org/10.5281/zenodo.25436817) · [Zenodo (`v2`): 10.5281/zenodo.25372816](https://doi.org/10.5281/zenodo.25372816) · [Zenodo (`v1`): 10.5281/zenodo.25371892](https://doi.org/10.5281/zenodo.25371892) · [latest version: 10.5281/zenodo.25371891](https://doi.org/10.5281/zenodo.25371891) · [Hexagon: 2612.04111](https://hexagonmath.org/2612.04111)  
-**Lean 4 formalization (`v2`, unchanged at `v3`):** https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers/tree/v2/lean
+The sole compared statement, `HiddenCoherence.hidden_coherence_barrier`, uses only Mathlib definitions with zero top-level custom definitions (ten explicit theorem-local `let` bindings), zero custom interface structures, and zero custom axioms, and its proof in `lean/RegistrySolution.lean` uses zero open proofs and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) by privately importing the unconditional B6 proof chain (`ThermalTriviality.Proofs.Hidden`, `ThermalTriviality.Proofs.HiddenMatrix`, and `ThermalTriviality.Proofs.HiddenBall`). Formalizing [Proposition B.1 (barrier B6)](https://doi.org/10.5281/zenodo.25371891) (public `v3` TeX lines 871–878, 1004–1016, and 1048–1095; [Zenodo `v3`](https://zenodo.org/records/25436817)), Lean proves that for all sufficiently large `m`, on two arms of `m` flag qubits and `3m` register qubits, there exist a full-rank PPT state `ρ` and one common trace-one separable state `S` that pass every positive product test `P₁ ⊗ P₂` up to relative unhalved trace-norm error `√(e^{-m}) / (1 − √(e^{-m}))` with normalized weights `Q₀ = I` and flag tilt `Q₁`, yet fail their two-term average `(Q₀ + Q₁) / 2` with unnormalized-cone separable distance at least `1/2000`, together with the `m`-independent two-direction ball conjugation bound `e^{2(1 + r)}` for all `m`.
 
-[Read the v3 paper](paper/2d_thermal_triviality_joint_separability_barriers_v3.pdf) · [v3 LaTeX source](paper/2d_thermal_triviality_joint_separability_barriers_v3.tex)
+| Component | Verified result |
+|---|---|
+| Hidden-coherence counterexample (Proposition B.1(i)–(iv), lines 871–878, 1004–1016, 1048–1095) | Proves existence of `c > 0` such that for all sufficiently large `m` (`ε = e^{-m}`), there exist a density matrix `ρ` with `ρ ≥ e^{-c m} I` and positive partial transpose and one trace-one separable state `S` such that every positive product operator `P₁ ⊗ P₂` obeys `\|√(P₁ ⊗ P₂)(ρ − S)√(P₁ ⊗ P₂)\|₁ ≤ (√ε / (1 − √ε)) Tr((P₁ ⊗ P₂) ρ)`, `Tr(Q₀ ρ) = Tr(Q₁ ρ) = 1`, and the unnormalized-cone pre-weighting separable distance obeys `d_ρ((Q₀ + Q₁) / 2) ≥ 1/2000`. |
+| Uniform ball conjugation bound (Proposition B.1(iii), lines 1013 and 1074) | For every `m : ℕ`, `x : ℤ`, `r : ℕ`, every operator `O` whose nonzero entries agree on every flag qubit with `\|k − x\| > r` on both arms (including every `O` supported in the ball `\|k − x\| ≤ r`), and every `Q ∈ {I, Q₁, (I + Q₁) / 2}`, proves `\|√Q O (√Q)⁻¹\| ≤ e^{2(1 + r)} \|O\|` and `\|(√Q)⁻¹ O √Q\| ≤ e^{2(1 + r)} \|O\|` in spectral operator norm. |
 
-## Abstract
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-Hastings proved that every two-dimensional finite-range commuting quantum spin Hamiltonian has a thermally trivial Gibbs state at every nonzero temperature and raised the open question of what happens for arbitrary noncommuting two-dimensional Hamiltonians. A companion paper reduces this question to a local corner input, for instance the inequality d_{ρ_D}((Q_X + Q_Y)/2) ≤ poly(g + log H_side) e^{−cg} for the pre-weighting separable distance of pairs of transfer weights. Here we prove exponential joint multi-test separability d_ρ(Q) ≤ C e^{−cg} for every finite-range Hamiltonian at every T > 0, in any fixed dimension, for regions at mutual distance g ≥ C log n (or in the two-dimensional corner geometry), and for arbitrarily long line weights, noncommuting product pairs, and continuous mixtures of commuting relative logarithms, the last two within explicit canonical coefficient budgets (Theorem D), via sequential reference-copy Gaussian measurements and soft assignment. These structured families do not yet include all weights produced by the reduction. We then derive a dimension-free relative-entropy variational reduction of the remaining corner test and present a ten-item catalogue of structural barriers—centered on an explicit family of full-rank PPT states that pass every positive product test up to an exponentially small error, with one common separable comparison, while failing a two-term sum—showing that no black-box deduction from single-test separability can close the corner input, and isolating a microscopic Gibbs input that would suffice to close it. Selected results of this paper are formalized in Lean.
+The sole comparison covers `HiddenCoherence.hidden_coherence_barrier` (Proposition B.1 / barrier B6 in the [public `v3` TeX](https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers/blob/b7a900a891c2d0e5a512736df8e32b382399fdd2/paper/2d_thermal_triviality_joint_separability_barriers_v3.tex), lines 871–878, 1004–1016, and 1048–1095). Lemma B.2 is proved and used internally via a finite sign-matrix construction (`±1 / (14 d)`, `cosh` moment bounds, and `1/8`-nets) rather than the paper's complex Gaussian random matrix. Theorem D, all lattice Gibbs-state claims, all other barriers in the catalogue, and Remark B.3(ii) remain outside this comparison. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its two underlying declarations in `ThermalTriviality`.
 
-## Lean 4 Formalization
-
-Selected finite-dimensional results of this paper are formalized in [`lean/`](lean/) in Lean 4 (18 unconditional theorems across 18 compared statements, zero custom axioms; checked with `lake comparator` against [`comparator/`](comparator/) using `nanoda 0.4.32`): Propositions 9.10, 9.12, 9.13(b)(c), and 9.14, the closed form and swap test of Barrier B3 of Section 9.5, Lemma B.2, Proposition B.1 with its ball bound, Remark B.3(i), and the two-arm lower bound in display (2.4) of Part I are formalized; Theorem D, on Gibbs states of local Hamiltonians, is not formalized. See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
-
-## License
-
-- **Manuscript and LaTeX source (`paper/`):** Copyright © 2026 Dave Goel. All rights reserved.
-- **Lean 4 formalization (`lean/`, `comparator/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
-
-<!-- TIMESTAMP_PROOFS_START -->
-## Cryptographic Timestamp Proofs
-
-Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
-
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 03:24:40 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980874** (`2026-12-20 04:17:55 UTC`)
-
-The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
-
-*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
-<!-- TIMESTAMP_PROOFS_END -->
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.

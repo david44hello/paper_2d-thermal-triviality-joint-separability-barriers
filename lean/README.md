@@ -1,26 +1,23 @@
-# Lean proofs: finite-dimensional results on thermal triviality in two-dimensional quantum lattice systems
+# Hidden-coherence barrier for two-arm product-test separability
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers).
+The [single compared theorem](RegistryChallenge.lean) proves Proposition B.1 (barrier B6) on two arms of `m` flag qubits and `3m` register qubits: there exists a single `c > 0` such that for all sufficiently large `m` (`ε = e^{-m}`), there exist a full-rank PPT state `ρ` (`ρ ≥ e^{-c m} I`) and one common trace-one separable state `S` such that every positive product test `P₁ ⊗ P₂` passes with unhalved trace-norm error at most `(√ε / (1 − √ε)) Tr((P₁ ⊗ P₂) ρ)` and both weights `Q₀ = I` and flag tilt `Q₁` satisfy `Tr(Q₀ ρ) = Tr(Q₁ ρ) = 1`, yet the unnormalized-cone pre-weighting separable distance satisfies `d_ρ((Q₀ + Q₁) / 2) ≥ 1/2000`; and for every `m`, `x`, `r`, and operator `O` whose nonzero entries agree on every flag qubit with `|k − x| > r` on both arms, both conjugations `√Q O (√Q)⁻¹` and `(√Q)⁻¹ O √Q` have spectral operator norm at most `e^{2(1 + r)} ‖O‖` for `Q ∈ {I, Q₁, (I + Q₁) / 2}`, formalizing [Proposition B.1](https://doi.org/10.5281/zenodo.25371891) (public `v3` TeX lines 871–878, 1004–1016, and 1048–1095) in Lean `v4.35.0`.
 
-Lean 4 proves, with Lean's three standard axioms only and no custom axioms, selected finite-dimensional results of the paper:
-
-- **Proposition B.1** (hidden coherence, behind Barrier B6): a full-rank state with positive partial transpose on two arms that passes every positive product test against one common separable state, yet has pre-weighting separable distance at least `1/2000` for the two-term weight `(Q₀ + Q₁)/2`; with its ball bound, and **Lemma B.2**, the matrix with small product matrix elements on which it rests.
-- **Propositions 9.10, 9.12, 9.13(b)(c) and 9.14** and the closed form and swap test of the antisymmetric-state barrier **B3** of the barrier catalogue in Section 9.5.
-- The two-arm lower bound in **display (2.4)** of the companion paper (Part I) for the pre-weighting separable distance, and **Remark B.3(i)**.
-
-The paper's main theorem, Theorem D, concerns Gibbs states of local Hamiltonians on lattices, which are outside the formalization, so Theorem D is not formalized. What is proved, what each result assumes, and the definitions: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+The [statement](RegistryChallenge.lean) imports only Mathlib, introduces zero top-level custom definitions (ten explicit theorem-local `let` bindings) and zero custom interface structures, and contains one intentional comparison placeholder. The [proof](RegistrySolution.lean) imports the same seven Mathlib modules publicly and privately imports only `ThermalTriviality.Proofs.Hidden`, `ThermalTriviality.Proofs.HiddenMatrix` (which proves Lemma B.2 internally via sign matrices), and `ThermalTriviality.Proofs.HiddenBall`, with zero open proofs and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The [guide](WHAT_TO_READ.md) explains the sign-matrix proof architecture and verification checks, and links the [3 mapped declarations](CLAIM_MAP.tsv). Theorem D, all lattice Gibbs-state claims, all other barriers, and Remark B.3(ii) remain outside this comparison.
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install Lean through elan, Git, Bash, Python 3, and GNU coreutils. From this directory run
 
-       bash scripts/check.sh
+```bash
+bash scripts/check.sh
+```
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+The first run downloads pinned Mathlib artifacts if not already cached. The independent statement module has one intentional comparison placeholder warning; `RegistrySolution` and its B6 proof dependencies compile with zero warnings and zero open proofs (the full `ThermalTriviality` build has zero open proofs and two inherited unused-variable linter warnings in the non-compared `SingleBlock.lean`). The command checks frozen hashes, scans all Lean files, and verifies axiom dependencies for all 3 mapped declarations, ending with
 
-       Audited 18 distinct declarations across 18 mapped rows (6 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+```text
+PASS Build, source scan and mapped declaration audit.
+```
+
+Use `lake comparator` (and `lake comparator --paranoid`) in this directory to compare `RegistrySolution` against `RegistryChallenge`.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
