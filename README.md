@@ -1,12 +1,12 @@
 # Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (First version: December 18, 2026 UTC; This version: December 18, 2026 UTC)  
+**Version:** `v3` (First version: December 18, 2026 UTC; This version: December 20, 2026 UTC; explicit LaTeX cross-references for cross-compiler portability; Lean 4 formalization unchanged at tag `v2`)  
 **Series:** Part III of three companion papers sharing one numbering  
-**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25372816](https://doi.org/10.5281/zenodo.25372816) · [Zenodo (`v1`): 10.5281/zenodo.25371892](https://doi.org/10.5281/zenodo.25371892) · [latest version: 10.5281/zenodo.25371891](https://doi.org/10.5281/zenodo.25371891)  
-**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers/tree/v2/lean
+**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25436817](https://doi.org/10.5281/zenodo.25436817) · [Zenodo (`v2`): 10.5281/zenodo.25372816](https://doi.org/10.5281/zenodo.25372816) · [Zenodo (`v1`): 10.5281/zenodo.25371892](https://doi.org/10.5281/zenodo.25371892) · [latest version: 10.5281/zenodo.25371891](https://doi.org/10.5281/zenodo.25371891) · [Hexagon: 2612.04111](https://hexagonmath.org/2612.04111)  
+**Lean 4 formalization (`v2`, unchanged at `v3`):** https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers/tree/v2/lean
 
-[Read the v2 paper](paper/2d_thermal_triviality_joint_separability_barriers_v2.pdf) · [v2 LaTeX source](paper/2d_thermal_triviality_joint_separability_barriers_v2.tex)
+[Read the v3 paper](paper/2d_thermal_triviality_joint_separability_barriers_v3.pdf) · [v3 LaTeX source](paper/2d_thermal_triviality_joint_separability_barriers_v3.tex)
 
 ## Abstract
 
