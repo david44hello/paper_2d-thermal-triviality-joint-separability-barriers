@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 13:50:20 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `80ae1af0d3b37436db9405b9826a48f53cfade6e54848691d7198a35a95f01ba`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 13:50:19 UTC** (signed by DigiCert, serial `0x6A77261153EC10DEF5E5584F31B10062`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 13:50 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981317 at 2026-12-23 15:06:02 UTC** (block hash `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `80ae1af0d3b37436db9405b9826a48f53cfade6e54848691d7198a35a95f01ba`) at **`2026-12-23 13:50:19 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `2d_thermal_triviality_joint_separability_barriers_v4.pdf.tsr` certifies `2d_thermal_triviality_joint_separability_barriers_v4.pdf` (SHA-256 `e594ec5a11bba344bf31606c1ce54be4fb49566adf2d143bb072b36f677d654a`) at **`2026-12-23 13:50:19 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `80ae1af0d3b37436db9405b9826a48f53cfade6e54848691d7198a35a95f01ba`) — **Pending Bitcoin confirmation — submitted 2026-12-23 13:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `2d_thermal_triviality_joint_separability_barriers_v4.pdf.ots` certifies `2d_thermal_triviality_joint_separability_barriers_v4.pdf` (SHA-256 `e594ec5a11bba344bf31606c1ce54be4fb49566adf2d143bb072b36f677d654a`) — **Pending Bitcoin confirmation — submitted 2026-12-23 13:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `80ae1af0d3b37436db9405b9826a48f53cfade6e54848691d7198a35a95f01ba`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
+- **OpenTimestamps (`.ots`):** `2d_thermal_triviality_joint_separability_barriers_v4.pdf.ots` certifies `2d_thermal_triviality_joint_separability_barriers_v4.pdf` (SHA-256 `e594ec5a11bba344bf31606c1ce54be4fb49566adf2d143bb072b36f677d654a`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25567728
