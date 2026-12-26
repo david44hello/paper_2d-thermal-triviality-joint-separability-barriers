@@ -27,6 +27,19 @@ open scoped Kronecker
 
 namespace ThermalTriviality
 
+section Flags
+
+/-- The single flag-qubit factor `diag(e^{-1/2}, e^{1/2})`, as its diagonal. -/
+noncomputable def qubitTilt : Fin 2 → ℝ :=
+  ![Real.exp (-(1 / 2)), Real.exp (1 / 2)]
+
+/-- The flag tilt `Q₁`: the product of `diag(e^{-1/2}, e^{1/2})` over the flag qubits of both arms,
+with the identity on the registers. -/
+noncomputable def flagTilt (m : ℕ) : Matrix (Arm m × Arm m) (Arm m × Arm m) ℂ :=
+  diagonal fun p => (((∏ k, qubitTilt (p.1.1 k)) * ∏ k, qubitTilt (p.2.1 k) : ℝ) : ℂ)
+
+end Flags
+
 section Qubits
 
 /-- The two-qubit basis vector `|ij⟩`. -/
@@ -108,18 +121,5 @@ noncomputable def entropyBits (P : Bool → Bool → ℚ) : ℝ :=
   -∑ m : Bool, ∑ n : Bool, ((P m n : ℚ) : ℝ) * Real.logb 2 (P m n)
 
 end Collider
-
-section Flags
-
-/-- The single flag-qubit factor `diag(e^{-1/2}, e^{1/2})`, as its diagonal. -/
-noncomputable def qubitTilt : Fin 2 → ℝ :=
-  ![Real.exp (-(1 / 2)), Real.exp (1 / 2)]
-
-/-- The flag tilt `Q₁`: the product of `diag(e^{-1/2}, e^{1/2})` over the flag qubits of both arms,
-with the identity on the registers. -/
-noncomputable def flagTilt (m : ℕ) : Matrix (Arm m × Arm m) (Arm m × Arm m) ℂ :=
-  diagonal fun p => (((∏ k, qubitTilt (p.1.1 k)) * ∏ k, qubitTilt (p.2.1 k) : ℝ) : ℂ)
-
-end Flags
 
 end ThermalTriviality
