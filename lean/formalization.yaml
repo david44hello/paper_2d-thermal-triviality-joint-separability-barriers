@@ -1,0 +1,160 @@
+version: v0.4
+project:
+  name: >-
+    Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs
+  description: >-
+    Unconditional Lean 4 formalization of the hidden-coherence barrier (Proposition B.1 and Lemma
+    B.2, Barrier B6) in the paper: for all sufficiently large m (with d = 2^(3m), D = d^2, and
+    eps = e^{-m}), there exists a full-rank bipartite state rho with positive partial transpose on
+    two arms of m flag qubits and 3m register qubits each, together with one common separable state
+    S, such that rho passes every positive product test P_1 (x) P_2 against S up to relative error
+    sqrt(eps)/(1 - sqrt(eps)), satisfies Tr(rho Q_0) = Tr(rho Q_1) = 1 for Q_0 = I and the flag
+    tilt Q_1, has pre-weighting separable distance d_rho((Q_0 + Q_1)/2) >= 1/2000, and Q_0, Q_1,
+    and (Q_0 + Q_1)/2 obey the m-independent ball-conjugation bound (2.5) along the flag lines.
+    No outside result is taken as a hypothesis for the two compared theorems. The accompanying
+    library ThermalTriviality also proves Lemmas 9.1 and 9.4, Propositions 9.10-9.14 (without
+    their closing remarks), the closed form and swap test of Barrier B3, Remark B.3(i), and the
+    two-arm lower bound in display (2.4) of Part I unconditionally; Theorem 9.6 (under (P) and
+    (P')), Corollary 9.7, and Propositions 9.8-9.9 from Assumption 9.2, the star estimate of
+    Part I, and cited entropy/recovery theorems (deriving the near/far leaf energy split and
+    log-dimension bounds directly from bounded-strength local lattice leaf Hamiltonians in
+    Proposition 9.9); the entropy identity of Barrier B3 for a state omega supplied by
+    CSW12Input (assuming its antisymmetric MN marginal and marginal entropies without asserting
+    in Lean that omega is the k-particle antisymmetric-subspace projector); the geometric
+    ratio-distance inequalities of Remark 9.3 on Z^D; the numerical and single-site unitary
+    local-Gibbs relative-entropy bounds of Remark B.3(ii); and all of Section 8 (Theorem D /
+    Theorem 8.1 parts (D1), (D2), and (D3), Lemma 8.2 with localized tail prefactor
+    C_sigma*e^{-g}|s|, and Lemma 8.3, with the planar widening two-contact site count of Part I
+    Lemma 2.6 in the hypotheses) from the cited Part I locality, doubled-Gibbs separability,
+    and Lemma 3.18 primitives taken as explicit hypotheses.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: [81P40, 82B10, 82B20]
+sources:
+- title: "Gibbs States Pass Structured Joint Separability Tests; Ten Barriers Pinpoint What the 2D Reduction Still Needs"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25567728"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25567728
+  relationship: formalizes
+  note: >-
+    Preprint, version 4. Section, theorem, proposition, lemma, remark, and equation numbers are
+    those of version 4. The compared statements formalize Proposition B.1 (items (i)-(iv) complete,
+    including the ball-conjugation bound of item (iii)) and Lemma B.2 unconditionally.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Hidden-coherence barrier to single-test joint separability reductions
+  abstract: >-
+    Machine-checked unconditional proofs of Lemma B.2 and Proposition B.1 (items (i)-(iv),
+    including the m-independent ball-conjugation bound of item (iii)): a full-rank PPT state on
+    two arms of m flag qubits and 3m register qubits passes every positive product test against a
+    single common separable state to exponentially small relative error, yet stays at
+    pre-weighting separable distance at least 1/2000 under the two-term weight (Q_0 + Q_1)/2.
+status:
+  scope: >-
+    The two compared theorems state Lemma B.2 and the complete Proposition B.1 (items (i)-(iv)
+    together with the ball-conjugation bound of item (iii)) unconditionally, with no external
+    hypotheses. The library ThermalTriviality additionally proves Lemmas 9.1 and 9.4, Propositions
+    9.10-9.14 (without their closing remarks), the closed form and swap test of Barrier B3,
+    Remark B.3(i), and the two-arm weak-duality lower bound of Part I display (2.4)
+    unconditionally; Theorem 9.6 (under (P) and (P')), Corollary 9.7, and Propositions 9.8-9.9
+    from Assumption 9.2 (SeparateFieldComparison), the star estimate of Part I (StarMEDEstimate),
+    and cited entropy and recovery theorems (StrongSubadditivityInput, TwoScaleExternalInputs),
+    deriving the near/far leaf energy split and log-dimension bounds directly from local lattice
+    leaf Hamiltonians in Proposition 9.9; the entropy identity of Barrier B3 for a state omega
+    supplied by CSW12Input (assuming its antisymmetric MN marginal and marginal entropies without
+    asserting in Lean that omega is the k-particle antisymmetric-subspace projector); the
+    geometric ratio-distance inequalities b_i/33 <= dist(x,y), (3/4)*g <= b_i, and
+    g/44 <= dist(x,y) of Remark 9.3 on Z^D; the numerical bounds and single-site unitary
+    local-Gibbs relative-entropy bound 2*beta*J of Remark B.3(ii); and Section 8
+    (Theorem D / Theorem 8.1 parts (D1)-(D3), Lemma 8.2 with localized tail prefactor
+    C_sigma*e^{-g}|s|, and Lemma 8.3, with the planar widening two-contact site count of Part I
+    Lemma 2.6 in the hypotheses) from the cited Part I primitives (GoILocalityInputs,
+    GoIDoubledGibbsInputs, and GoILemma318Input) taken as explicit hypotheses. Those additional library results are omitted
+    from the compared challenge because they either rely on cited external theorems or are
+    supporting catalogue results. RegistryChallenge.lean has two open proofs, one for each
+    compared theorem. No other file has open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Lemma B.2 is proved unconditionally by a deterministic counting argument over sign matrices
+    with entries +-1/(14 d) (giving Tr(V^dagger V)/D = 1/196 >= 1/200 exactly and bounding
+    operator norms and product matrix elements via cosh moment bounds over 1/8-nets), rather than
+    by complex Gaussian matrices as in the printed proof; the statement of display (B.1) proved in
+    Lean is identical to the printed Lemma B.2. In Proposition B.1(iii), the ball-conjugation
+    bound is proved for every operator O whose matrix elements vanish between basis words that
+    differ at any flag qubit k with |k - x| > r on either arm, which includes every operator
+    supported in the flag ball of radius r around x. WHAT_TO_READ.md documents the library proofs
+    of Section 8, Section 9, and Appendix B in detail.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  statements:
+  - source: "Lemma B.2 (display (B.1))"
+    lean: ThermalTriviality.lem_B_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For all sufficiently large m (with d = 2^(3m), D = d^2, and eps = e^{-m}), there exists a
+      matrix V on C^d (x) C^d satisfying ||V|| <= 1, ||V^{T_2}|| <= 1, Tr(V^dagger V)/D >= 1/200,
+      and |<a (x) b | V | c (x) e>| <= sqrt(eps)/1000 for all unit vectors a, b, c, e in C^d.
+      Unconditional.
+  - source: "Proposition B.1 (items (i)-(iv), including item (iii) ball bound)"
+    lean: ThermalTriviality.prop_B_1_full
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional proof combining all clauses (i)-(iv) of Proposition B.1 (using lem_B_2): there
+      exists c > 0 such that for all sufficiently large m, there exist a full-rank PPT state rho
+      with lambda_min(rho) >= e^{-c m} and a separable state S on two arms of m flag qubits and 3m
+      register qubits each satisfying: (ii) ||sqrt(P)(rho - S)sqrt(P)||_1 <= sqrt(eps)/(1 -
+      sqrt(eps)) Tr(P rho) for every positive product operator P = P_1 (x) P_2; (iii) Tr(rho Q_0)
+      = Tr(rho Q_1) = 1 for Q_0 = I and Q_1 = flagTilt m; (iv) d_rho((Q_0 + Q_1)/2) >= 1/2000;
+      and for every m, x, r, every operator O whose matrix elements vanish between basis words
+      differing at any flag qubit k with |k - x| > r on either arm (where flag k of each arm lies
+      at the same coordinate k; this includes every operator acting on the registers and on the
+      flags with |k - x| <= r), and every Q in {Q_0, Q_1, (Q_0 + Q_1)/2}, ||R^{+-1} O R^{-+1}||
+      <= e^{2(1+r)} ||O|| where R = sqrt(Q).
+related_formalizations:
+  - id: "https://github.com/david44hello/paper_2d-thermal-triviality-joint-separability-barriers/tree/v3.01/lean"
+    relationship: builds-on
+    note: >-
+      Builds on the earlier public release v3.01 (commit 0673413d, PALOMAR-2026-12-20-000117),
+      updating to version 4 of the paper, completing the unconditional proofs of Lemma B.2 and
+      Proposition B.1 (including the item (iii) ball-conjugation bound) in RegistryChallenge.lean,
+      and adding the Section 8 (Theorem D and Lemmas 8.2-8.3) and Section 9 library proofs.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular spectral theory of Hermitian matrices, continuous functional
+  calculus, Kronecker products, and finite-dimensional operator norms.
