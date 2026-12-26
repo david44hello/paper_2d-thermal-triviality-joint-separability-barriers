@@ -16,19 +16,17 @@ project:
     their closing remarks), the closed form and swap test of Barrier B3, Remark B.3(i), and the
     two-arm lower bound in display (2.4) of Part I unconditionally; Theorem 9.6 (under (P) and
     (P')), Corollary 9.7, and Propositions 9.8-9.9 from Assumption 9.2, the star estimate of
-    Part I, cited entropy/recovery theorems, and for Proposition 9.9 this paper's own
-    one-sentence energy-split hypothesis (LeafEnergySplit); the entropy identity of
-    Barrier B3 for a state omega supplied by CSW12Input (assuming its antisymmetric MN marginal
-    and marginal entropies without asserting in Lean that omega is the k-particle
-    antisymmetric-subspace projector); the numerical ratio-distance
-    inequality of Remark 9.3 (taking the two ratio bounds, two triangle inequalities, and this
-    paper's one-line arithmetic bound (3/4)*g <= bi_x as hypotheses); the numerical and Gibbs
-    relative-entropy bounds of Remark B.3(ii) (taking the one-line energy bound
-    ||X^dagger H X - H|| <= 2*J as a hypothesis); and all of Section 8 (Theorem D / Theorem 8.1
-    parts (D1), (D2), and (D3), Lemma 8.2 with localized tail prefactor C_sigma*e^{-g}|s|, and
-    Lemma 8.3, with the planar widening two-contact site count of Part I Lemma 2.6 in the
-    hypotheses) from the cited Part I locality, doubled-Gibbs separability, and Lemma 3.18
-    primitives taken as explicit hypotheses.
+    Part I, and cited entropy/recovery theorems (deriving the near/far leaf energy split and
+    log-dimension bounds directly from bounded-strength local lattice leaf Hamiltonians in
+    Proposition 9.9); the entropy identity of Barrier B3 for a state omega supplied by
+    CSW12Input (assuming its antisymmetric MN marginal and marginal entropies without asserting
+    in Lean that omega is the k-particle antisymmetric-subspace projector); the geometric
+    ratio-distance inequalities of Remark 9.3 on Z^D; the numerical and single-site unitary
+    local-Gibbs relative-entropy bounds of Remark B.3(ii); and all of Section 8 (Theorem D /
+    Theorem 8.1 parts (D1), (D2), and (D3), Lemma 8.2 with localized tail prefactor
+    C_sigma*e^{-g}|s|, and Lemma 8.3, with the planar widening two-contact site count of Part I
+    Lemma 2.6 in the hypotheses) from the cited Part I locality, doubled-Gibbs separability,
+    and Lemma 3.18 primitives taken as explicit hypotheses.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -84,15 +82,14 @@ status:
     Remark B.3(i), and the two-arm weak-duality lower bound of Part I display (2.4)
     unconditionally; Theorem 9.6 (under (P) and (P')), Corollary 9.7, and Propositions 9.8-9.9
     from Assumption 9.2 (SeparateFieldComparison), the star estimate of Part I (StarMEDEstimate),
-    cited entropy and recovery theorems (StrongSubadditivityInput, TwoScaleExternalInputs), and for
-    Proposition 9.9 this paper's own one-sentence energy-split hypothesis (LeafEnergySplit); the
-    entropy identity of Barrier B3 for a state omega supplied by CSW12Input (assuming its
-    antisymmetric MN marginal and marginal entropies without asserting in Lean that omega is the
-    k-particle antisymmetric-subspace projector); the
-    numerical inequality b_i/33 >= g/44 of Remark 9.3 (taking the two ratio bounds, two triangle
-    inequalities, and this paper's one-line arithmetic bound (3/4)*g <= bi_x as hypotheses); the
-    numerical bounds and Gibbs unitary relative-entropy bound 2*beta*J of Remark B.3(ii) (taking
-    the one-line energy bound ||X^dagger H X - H|| <= 2*J as a hypothesis); and Section 8
+    and cited entropy and recovery theorems (StrongSubadditivityInput, TwoScaleExternalInputs),
+    deriving the near/far leaf energy split and log-dimension bounds directly from local lattice
+    leaf Hamiltonians in Proposition 9.9; the entropy identity of Barrier B3 for a state omega
+    supplied by CSW12Input (assuming its antisymmetric MN marginal and marginal entropies without
+    asserting in Lean that omega is the k-particle antisymmetric-subspace projector); the
+    geometric ratio-distance inequalities b_i/33 <= dist(x,y), (3/4)*g <= b_i, and
+    g/44 <= dist(x,y) of Remark 9.3 on Z^D; the numerical bounds and single-site unitary
+    local-Gibbs relative-entropy bound 2*beta*J of Remark B.3(ii); and Section 8
     (Theorem D / Theorem 8.1 parts (D1)-(D3), Lemma 8.2 with localized tail prefactor
     C_sigma*e^{-g}|s|, and Lemma 8.3, with the planar widening two-contact site count of Part I
     Lemma 2.6 in the hypotheses) from the cited Part I primitives (GoILocalityInputs,

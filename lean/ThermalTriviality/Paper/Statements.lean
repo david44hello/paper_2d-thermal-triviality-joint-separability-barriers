@@ -6,6 +6,7 @@ public import ThermalTriviality.Defs.Examples
 public import ThermalTriviality.Defs.QuantumInfo
 public import ThermalTriviality.Defs.Variational
 public import ThermalTriviality.Defs.LatticeTheoremD
+public import ThermalTriviality.Defs.TwoScaleLattice
 public import ThermalTriviality.Defs.Consistency
 public import ThermalTriviality.Proofs.Arithmetic
 public import ThermalTriviality.Proofs.Duality
@@ -19,6 +20,7 @@ public import ThermalTriviality.Proofs.BarrierFragments
 public import ThermalTriviality.Proofs.WitnessAndDuality
 public import ThermalTriviality.Proofs.VariationalComparison
 public import ThermalTriviality.Proofs.TwoScale
+public import ThermalTriviality.Proofs.OwnStepsClosed
 public import ThermalTriviality.Proofs.Section8Core
 public import ThermalTriviality.Proofs.Section8Variance
 public import ThermalTriviality.Proofs.Section8TheoremD
@@ -321,15 +323,17 @@ theorem rem_B_3_ii (β J : ℝ) (hβ : 0 < β) (hJ : 0 < J) :
       let p : ℝ := (1 / 100 : ℝ) * π * (1 - π) ^ (m - 1)
       let q_lo : ℝ := (99 / 100 : ℝ) * (2 / (3 + Real.exp (-(m : ℝ))))
       ∀ q : ℝ, q_lo ≤ q → q < 1 → 2 * β * J < binaryKL q p) ∧
-    (∀ {α : Type} [Fintype α] [DecidableEq α] [Nonempty α]
-        (H X : Matrix α α ℂ),
-        H.IsHermitian → Xᴴ * X = 1 → X * Xᴴ = 1 →
-        opNorm (Xᴴ * H * X - H) ≤ 2 * J →
-        let ρβ := gibbsState (((β : ℝ) : ℂ) • H)
+    (∀ {D d : ℕ} (hd : 1 ≤ d) {Λ : Finset (Site D)}
+        (H : LocalHamiltonian (d := d) Λ),
+        (H.maxDegree : ℝ) * H.strength ≤ J →
+        ∀ (x₀ : Site D), x₀ ∈ Λ →
+        ∀ (X : Matrix (Config Λ d) (Config Λ d) ℂ),
+        Xᴴ * X = 1 → X * Xᴴ = 1 → SupportedOn {x₀} X →
+        let ρβ := gibbsState (((β : ℝ) : ℂ) • H.total)
         quantumRelativeEntropy (X * ρβ * Xᴴ) ρβ =
-          β * (ρβ * (Xᴴ * H * X - H)).trace.re ∧
+          β * (ρβ * (Xᴴ * H.total * X - H.total)).trace.re ∧
         quantumRelativeEntropy (X * ρβ * Xᴴ) ρβ ≤ 2 * β * J) :=
-  rem_B_3_ii_proof β J hβ hJ
+  rem_B_3_ii_lattice_proof β J hβ hJ
 
 end Hidden
 
@@ -445,14 +449,18 @@ theorem lem_9_1_bc {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
       -x ≤ 2 * Real.tanh (ε / 2) ∧ 2 * Real.tanh (ε / 2) ≤ ε :=
   lem_9_1_bc_proof H Q W hH hQ hW hWQ hQW hnorm
 
-/-- Remark 9.3: widening ratio-cell distance bound `b_i/33 ≥ g/44`. -/
-theorem rem_9_3_ratio_dist (di_x bi_x di_y bi_y dist_xy g : ℝ)
-    (hU : di_x ≤ (1 / 3 : ℝ) * bi_x)
-    (hExt : (3 / 8 : ℝ) * bi_y ≤ di_y)
-    (htri_b : bi_x - dist_xy ≤ bi_y)
-    (htri_d : di_y ≤ di_x + dist_xy) :
-    bi_x / 33 ≤ dist_xy ∧ ((3 / 4 : ℝ) * g ≤ bi_x → g / 44 ≤ dist_xy) :=
-  rem_9_3_ratio_dist_proof di_x bi_x di_y bi_y dist_xy g hU hExt htri_b htri_d
+/-- Remark 9.3: widening ratio-cell distance bound `b_i/33 ≥ g/44` on `Site D`, deriving both
+triangle inequalities and `(3/4) g ≤ b_i(x)` directly from `dist(K_i, K_other) ≥ g`. -/
+theorem rem_9_3_ratio_dist {D : ℕ} (K_i K_other : Finset (Site D))
+    (hKi : K_i.Nonempty) (hKo : K_other.Nonempty)
+    (g : ℕ) (hsep : ∀ u ∈ K_i, ∀ v ∈ K_other, g ≤ siteDist u v)
+    (x y : Site D)
+    (hU : (distToSet x K_i : ℝ) ≤ (1 / 3 : ℝ) * (distToSet x K_other : ℝ))
+    (hExt : (3 / 8 : ℝ) * (distToSet y K_other : ℝ) ≤ (distToSet y K_i : ℝ)) :
+    (distToSet x K_other : ℝ) / 33 ≤ (siteDist x y : ℝ) ∧
+    (3 / 4 : ℝ) * (g : ℝ) ≤ (distToSet x K_other : ℝ) ∧
+    (g : ℝ) / 44 ≤ (siteDist x y : ℝ) :=
+  rem_9_3_ratio_dist_lattice_proof K_i K_other hKi hKo g hsep x y hU hExt
 
 /-- Lemma 9.4 (Marginal-constrained free entropy, attainment and concave duality). -/
 theorem lem_9_4 (G : VariationalGeometry)
@@ -576,44 +584,50 @@ theorem prop_9_8 (G : VariationalGeometry)
           Real.log (gibbsPartition Jminus) - δ₀ - δ_star - ξ.labelCostPlus)) :=
   prop_9_8_proof G hSSA HAplus HAminus HV Hleaf hJp hJm hHV hHl δ₀ δ_star hAssump hStar ξ hext
 
-/-- Proposition 9.9 (Two-scale criterion and exponential specialization). -/
-theorem prop_9_9 (p : ℕ) (C₁ J_loc : ℝ) (hC₁ : 0 < C₁) (hJloc : 0 < J_loc) :
+/-- Proposition 9.9 (Two-scale criterion and exponential specialization on local lattice leaves,
+proving `LeafEnergySplit` and both log-dimension bounds directly from `LocalHamiltonian`). -/
+theorem prop_9_9 (D d p maxDeg : ℕ) (C₁ J_loc : ℝ)
+    (hd : 2 ≤ d) (hC₁ : 0 < C₁) (hJloc : 0 < J_loc) :
     ∃ x₀ C' : ℝ, 0 < x₀ ∧ 0 < C' ∧ C' * Real.sqrt x₀ ≤ 1 / 2 ∧
       ∀ (G : VariationalGeometry) (hp : G.p = p)
-        (S : TwoScaleSplit G) (hSC : S.C₁ = C₁) (hSJ : S.J_loc = J_loc)
+        (L : LatticeTwoScaleSplit (D := D) hd G) (hLC : L.C₁ = C₁)
         (hSSA : StrongSubadditivityInput) (hExt : TwoScaleExternalInputs)
         (HAplus HAminus : Matrix G.A G.A ℂ) (HV : Matrix G.V G.V ℂ)
-        (Hleaf : ∀ i : Fin G.p, Matrix (G.X_leaf i × G.B i) (G.X_leaf i × G.B i) ℂ)
+        (H_lat : ∀ i : Fin G.p, LocalHamiltonian (d := d) (L.leafSites i))
+        (hDeg : ∀ i, (H_lat i).maxDegree ≤ maxDeg)
+        (hStr : ∀ i, (H_lat i).strength ≤ J_loc)
+        (hNonemptySupp : ∀ i k, ((H_lat i).supp k).Nonempty)
         (hJp : HAplus.IsHermitian) (hJm : HAminus.IsHermitian)
-        (hHV : HV.IsHermitian) (hHl : ∀ i, (Hleaf i).IsHermitian)
-        (hEsplit : LeafEnergySplit S Hleaf)
+        (hHV : HV.IsHermitian)
         (δ₀ δ_star z x : ℝ)
         (hAssump : SeparateFieldComparison G HAplus HAminus δ₀)
-        (hStar : StarMEDEstimate G HAplus HV Hleaf δ_star)
+        (hStar : StarMEDEstimate G HAplus HV (L.leafHamiltonian H_lat) δ_star)
         (ξ : HubLabelledTrial G)
         (hext : ξ.unlabelledAV =
-          partialTraceRight (assocMatrix (gibbsState (G.fullHamiltonian HAminus HV Hleaf))))
+          partialTraceRight (assocMatrix (gibbsState
+            (G.fullHamiltonian HAminus HV (L.leafHamiltonian H_lat)))))
         (leafExt : ∀ i : Fin G.p, ξ.L → Matrix (G.X_leaf i × G.B i) (G.X_leaf i × G.B i) ℂ)
         (hleafCompat : CompatibleLeafExtensions ξ
-          (gibbsState (G.fullHamiltonian HAminus HV Hleaf)) leafExt)
+          (gibbsState (G.fullHamiltonian HAminus HV (L.leafHamiltonian H_lat))) leafExt)
         (hz0 : 0 < z) (hzx : z ≤ x) (hxx0 : x ≤ x₀)
-        (hCMI : TwoScaleCMIBounds S ξ leafExt z x),
+        (hCMI : TwoScaleCMIBounds (L.toTwoScaleSplit maxDeg J_loc hJloc) ξ leafExt z x),
+        let Hleaf := L.leafHamiltonian H_lat
         let Jplus := G.fullHamiltonian HAplus HV Hleaf
         let Jminus := G.fullHamiltonian HAminus HV Hleaf
         (Real.log (gibbsPartition Jplus) ≥
           Real.log (gibbsPartition Jminus) - δ₀ - δ_star - ξ.labelCostPlus -
-          C' * ((1 + S.h ^ 2) * Real.sqrt x + (1 + S.n_sites) * Real.sqrt z +
+          C' * ((1 + L.h ^ 2) * Real.sqrt x + (1 + L.n_sites) * Real.sqrt z +
             Real.binEntropy (C' * Real.sqrt x))) ∧
         (∀ c g : ℝ, 0 < c → 1 ≤ g →
           x ≤ Real.exp (-(c * g)) →
           Real.exp (-(c * g)) ≤ x₀ →
-          z ≤ S.n_sites ^ (-4 : ℝ) * Real.exp (-(c * g)) →
+          z ≤ L.n_sites ^ (-4 : ℝ) * Real.exp (-(c * g)) →
           Real.log (gibbsPartition Jplus) ≥
             Real.log (gibbsPartition Jminus) - δ₀ - δ_star - ξ.labelCostPlus -
-            C' * ((1 + S.h ^ 2) * Real.exp (-(c * g / 2)) +
-              2 * S.n_sites⁻¹ * Real.exp (-(c * g / 2)) +
+            C' * ((1 + L.h ^ 2) * Real.exp (-(c * g / 2)) +
+              2 * L.n_sites⁻¹ * Real.exp (-(c * g / 2)) +
               Real.binEntropy (C' * Real.exp (-(c * g / 2))))) :=
-  prop_9_9_proof p C₁ J_loc hC₁ hJloc
+  prop_9_9_lattice_proof D d p maxDeg C₁ J_loc hd hC₁ hJloc
 
 end VariationalReduction
 
