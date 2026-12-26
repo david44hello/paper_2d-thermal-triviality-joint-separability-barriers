@@ -6,8 +6,8 @@ Dual-Scope Repository License
    These files are provided for reading, review, and verification;
    all other rights are reserved.
 
-2. Lean 4 formalization, comparator harness, scripts, and verification
-   documentation (`lean/`, `comparator/`, and root repository metadata):
+2. Lean 4 formalization, scripts, and verification documentation
+   (`lean/` and root repository metadata):
    Copyright (C) 2026 Dave Goel.
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use these files except in compliance with the License.
